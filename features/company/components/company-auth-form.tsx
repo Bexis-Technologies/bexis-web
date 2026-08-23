@@ -51,7 +51,14 @@ export function CompanyAuthForm({ mode }: { mode: AuthMode }) {
       <section className="flex items-center justify-center px-6 py-12 sm:px-12">
         <div className="w-full max-w-md">
           <div className="mb-10 lg:hidden">
-            <Link href="/" className="text-lg font-semibold tracking-tight">
+            <Link href="/" className="flex items-center gap-2 text-lg font-semibold tracking-tight">
+              <Image
+                src="/BEXIS%20LOGO.PNG"
+                alt="BEXIS"
+                width={32}
+                height={32}
+                className="rounded-lg"
+              />
               BEXIS
             </Link>
           </div>
@@ -64,7 +71,7 @@ export function CompanyAuthForm({ mode }: { mode: AuthMode }) {
             </h2>
             <p className="mt-3 text-[#5f6174]">
               {isSignup
-                ? 'Start building a more evidence-based hiring process.'
+                ? 'Set up BEXIS for your hiring team.'
                 : 'Sign in to continue building your team.'}
             </p>
           </div>
@@ -72,36 +79,145 @@ export function CompanyAuthForm({ mode }: { mode: AuthMode }) {
             className="space-y-5"
             action={isSignup ? '/company/onboarding' : '/company/dashboard'}
           >
-            {isSignup && (
-              <label className="block space-y-2 text-sm font-medium">
-                Your name
-                <Input name="name" placeholder="Alex Morgan" required />
-              </label>
+            {isSignup ? (
+              <>
+                <div className="border-b border-[#efedfa] pb-2 text-sm font-semibold uppercase tracking-[0.14em] text-[#321dae]">
+                  Account details
+                </div>
+                <label className="block space-y-2 text-sm font-medium">
+                  Company name
+                  <Input name="companyName" placeholder="Enter company name" required />
+                </label>
+                <label className="block space-y-2 text-sm font-medium">
+                  Work email
+                  <Input name="email" type="email" placeholder="e.g. alex@company.com" required />
+                </label>
+                <label className="block space-y-2 text-sm font-medium">
+                  Password
+                  <span className="relative block">
+                    <Input
+                      name="password"
+                      type={showPassword ? 'text' : 'password'}
+                      placeholder="At least 8 characters"
+                      minLength={8}
+                      required
+                      className="pr-10"
+                    />
+                    <button
+                      type="button"
+                      aria-label={showPassword ? 'Hide password' : 'Show password'}
+                      onClick={() => setShowPassword(!showPassword)}
+                      className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[#5f6174]"
+                    >
+                      {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+                    </button>
+                  </span>
+                </label>
+
+                <div className="border-b border-[#efedfa] pb-2 pt-4 text-sm font-semibold uppercase tracking-[0.14em] text-[#321dae]">
+                  Company profile
+                </div>
+                <label className="block space-y-2 text-sm font-medium">
+                  Industry
+                  <select
+                    name="industry"
+                    required
+                    className="h-9 w-full rounded-lg border border-input bg-transparent px-2.5 text-sm"
+                  >
+                    <option value="">Select industry</option>
+                    <option>Technology</option>
+                    <option>Finance</option>
+                    <option>Healthcare</option>
+                    <option>Design</option>
+                    <option>Data &amp; Analytics</option>
+                    <option>E-commerce</option>
+                    <option>Education</option>
+                    <option>Other</option>
+                  </select>
+                </label>
+                <label className="block space-y-2 text-sm font-medium">
+                  Company size
+                  <select
+                    name="companySize"
+                    required
+                    className="h-9 w-full rounded-lg border border-input bg-transparent px-2.5 text-sm"
+                  >
+                    <option value="">Select size</option>
+                    <option>1–10</option>
+                    <option>11–50</option>
+                    <option>51–200</option>
+                    <option>201–500</option>
+                    <option>500–1,000</option>
+                    <option>1,000+</option>
+                  </select>
+                </label>
+                <label className="block space-y-2 text-sm font-medium">
+                  Your country
+                  <select
+                    name="country"
+                    required
+                    className="h-9 w-full rounded-lg border border-input bg-transparent px-2.5 text-sm"
+                  >
+                    <option value="">Select country</option>
+                    <option>United Kingdom</option>
+                    <option>United States</option>
+                    <option>Germany</option>
+                    <option>Netherlands</option>
+                    <option>France</option>
+                    <option>Canada</option>
+                    <option>Australia</option>
+                    <option>Other</option>
+                  </select>
+                </label>
+
+                <div className="border-b border-[#efedfa] pb-2 pt-4 text-sm font-semibold uppercase tracking-[0.14em] text-[#321dae]">
+                  User profile
+                </div>
+                <label className="block space-y-2 text-sm font-medium">
+                  Your role
+                  <select
+                    name="role"
+                    required
+                    className="h-9 w-full rounded-lg border border-input bg-transparent px-2.5 text-sm"
+                  >
+                    <option value="">Select role</option>
+                    <option>Founder</option>
+                    <option>HR Manager</option>
+                    <option>Recruiter</option>
+                    <option>Hiring Manager</option>
+                    <option>Administrator</option>
+                    <option>Other</option>
+                  </select>
+                </label>
+              </>
+            ) : (
+              <>
+                <label className="block space-y-2 text-sm font-medium">
+                  Work email
+                  <Input name="email" type="email" placeholder="alex@company.com" required />
+                </label>
+                <label className="block space-y-2 text-sm font-medium">
+                  Password
+                  <span className="relative block">
+                    <Input
+                      name="password"
+                      type={showPassword ? 'text' : 'password'}
+                      placeholder="At least 8 characters"
+                      required
+                      className="pr-10"
+                    />
+                    <button
+                      type="button"
+                      aria-label={showPassword ? 'Hide password' : 'Show password'}
+                      onClick={() => setShowPassword(!showPassword)}
+                      className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[#5f6174]"
+                    >
+                      {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+                    </button>
+                  </span>
+                </label>
+              </>
             )}
-            <label className="block space-y-2 text-sm font-medium">
-              Work email
-              <Input name="email" type="email" placeholder="alex@company.com" required />
-            </label>
-            <label className="block space-y-2 text-sm font-medium">
-              Password
-              <span className="relative block">
-                <Input
-                  name="password"
-                  type={showPassword ? 'text' : 'password'}
-                  placeholder="At least 8 characters"
-                  required
-                  className="pr-10"
-                />
-                <button
-                  type="button"
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[#5f6174]"
-                >
-                  {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
-                </button>
-              </span>
-            </label>
             {!isSignup && (
               <div className="flex justify-end">
                 <Link href="#" className="text-sm font-medium text-[#472af8] hover:underline">
