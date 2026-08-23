@@ -14,32 +14,32 @@ export function CompanyAuthForm({ mode }: { mode: AuthMode }) {
   const [showPassword, setShowPassword] = useState(false);
 
   return (
-    <main className="grid min-h-screen bg-[#f7f8f4] text-[#17211b] lg:grid-cols-[0.9fr_1.1fr]">
-      <section className="relative hidden overflow-hidden bg-[#173d34] p-12 text-[#f5f3e9] lg:flex lg:flex-col lg:justify-between">
-        <div className="absolute -right-24 -top-24 size-80 rounded-full border border-[#b9d5b0]/20" />
-        <div className="absolute -bottom-48 -left-32 size-[28rem] rounded-full border border-[#b9d5b0]/15" />
+    <main className="grid min-h-screen bg-[#f8f8ff] text-[#15122a] lg:grid-cols-[0.9fr_1.1fr]">
+      <section className="relative hidden overflow-hidden bg-[#321dae] p-12 text-white lg:flex lg:flex-col lg:justify-between">
+        <div className="absolute -right-24 -top-24 size-80 rounded-full border border-[#08c4f2]/25" />
+        <div className="absolute -bottom-48 -left-32 size-[28rem] rounded-full border border-[#893efb]/30" />
         <Link
           href="/"
           className="relative flex items-center gap-2 text-lg font-semibold tracking-tight"
         >
-          <span className="grid size-8 place-items-center rounded-lg bg-[#c8e86b] text-[#173d34]">
+          <span className="grid size-8 place-items-center rounded-lg bg-[#08c4f2] text-[#321dae]">
             <Building2 size={17} />
           </span>
           BEXIS
         </Link>
         <div className="relative max-w-md">
-          <p className="mb-5 text-sm font-medium uppercase tracking-[0.2em] text-[#c8e86b]">
+          <p className="mb-5 text-sm font-medium uppercase tracking-[0.2em] text-[#08c4f2]">
             For hiring teams
           </p>
           <h1 className="text-5xl font-semibold leading-[1.05] tracking-[-0.04em]">
             Hire beyond the resume.
           </h1>
-          <p className="mt-6 max-w-sm text-lg leading-7 text-[#d7e2d6]">
+          <p className="mt-6 max-w-sm text-lg leading-7 text-[#e8e5ff]">
             Bring experience, evidence, and behaviour into one clearer candidate picture.
           </p>
         </div>
-        <div className="relative flex items-center gap-2 text-sm text-[#d7e2d6]">
-          <Check size={16} className="text-[#c8e86b]" /> Human decisions, supported by evidence
+        <div className="relative flex items-center gap-2 text-sm text-[#e8e5ff]">
+          <Check size={16} className="text-[#08c4f2]" /> Human decisions, supported by evidence
         </div>
       </section>
 
@@ -51,13 +51,13 @@ export function CompanyAuthForm({ mode }: { mode: AuthMode }) {
             </Link>
           </div>
           <div className="mb-8">
-            <p className="mb-3 text-sm font-medium uppercase tracking-[0.16em] text-[#6f7f73]">
+            <p className="mb-3 text-sm font-medium uppercase tracking-[0.16em] text-[#5f6174]">
               Company portal
             </p>
             <h2 className="text-3xl font-semibold tracking-[-0.03em]">
               {isSignup ? 'Create your company account' : 'Welcome back'}
             </h2>
-            <p className="mt-3 text-[#6f7f73]">
+            <p className="mt-3 text-[#5f6174]">
               {isSignup
                 ? 'Start building a more evidence-based hiring process.'
                 : 'Sign in to continue building your team.'}
@@ -91,7 +91,7 @@ export function CompanyAuthForm({ mode }: { mode: AuthMode }) {
                   type="button"
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[#6f7f73]"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[#5f6174]"
                 >
                   {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
                 </button>
@@ -99,7 +99,7 @@ export function CompanyAuthForm({ mode }: { mode: AuthMode }) {
             </label>
             {!isSignup && (
               <div className="flex justify-end">
-                <Link href="#" className="text-sm font-medium text-[#286554] hover:underline">
+                <Link href="#" className="text-sm font-medium text-[#472af8] hover:underline">
                   Forgot password?
                 </Link>
               </div>
@@ -107,17 +107,17 @@ export function CompanyAuthForm({ mode }: { mode: AuthMode }) {
             <Button
               type="submit"
               size="lg"
-              className="h-11 w-full bg-[#173d34] text-[#f5f3e9] hover:bg-[#286554]"
+              className="h-11 w-full bg-[#472af8] text-white hover:bg-[#893efb]"
             >
               {isSignup ? 'Continue to setup' : 'Sign in'}
               <ArrowRight />
             </Button>
           </form>
-          <p className="mt-8 text-center text-sm text-[#6f7f73]">
+          <p className="mt-8 text-center text-sm text-[#5f6174]">
             {isSignup ? 'Already have an account?' : 'New to BEXIS?'}{' '}
             <Link
               href={isSignup ? '/company/login' : '/company/signup'}
-              className="font-semibold text-[#286554] hover:underline"
+              className="font-semibold text-[#472af8] hover:underline"
             >
               {isSignup ? 'Sign in' : 'Create an account'}
             </Link>

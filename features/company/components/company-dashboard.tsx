@@ -29,20 +29,20 @@ const jobs = [
 
 export function CompanyDashboard() {
   return (
-    <main className="min-h-screen bg-[#f7f8f4] text-[#17211b]">
-      <header className="flex h-16 items-center justify-between border-b border-[#dfe5dc] bg-white px-5 sm:px-8">
+    <main className="min-h-screen bg-[#f8f8ff] text-[#15122a]">
+      <header className="flex h-16 items-center justify-between border-b border-[#dfddf2] bg-white px-5 sm:px-8">
         <Link
           href="/company/dashboard"
           className="flex items-center gap-2 font-semibold tracking-tight"
         >
-          <span className="grid size-8 place-items-center rounded-lg bg-[#173d34] text-[#c8e86b]">
+          <span className="grid size-8 place-items-center rounded-lg bg-[#321dae] text-[#08c4f2]">
             <Building2 size={17} />
           </span>
           BEXIS
         </Link>
         <div className="flex items-center gap-3">
           <span className="hidden text-sm text-[#6f7f73] sm:block">Acme Labs</span>
-          <span className="grid size-8 place-items-center rounded-full bg-[#dbe9d8] text-sm font-semibold text-[#286554]">
+          <span className="grid size-8 place-items-center rounded-full bg-[#e7e2ff] text-sm font-semibold text-[#472af8]">
             AM
           </span>
         </div>
@@ -58,7 +58,7 @@ export function CompanyDashboard() {
               Here is what is happening across your hiring process.
             </p>
           </div>
-          <Button className="w-fit bg-[#173d34] text-[#f5f3e9] hover:bg-[#286554]">
+          <Button className="w-fit bg-[#472af8] text-white hover:bg-[#893efb]">
             <Plus /> Create a job
           </Button>
         </div>
@@ -78,7 +78,7 @@ export function CompanyDashboard() {
           />
         </div>
         <div className="mt-10 grid gap-6 lg:grid-cols-[1.35fr_0.65fr]">
-          <section className="rounded-2xl border border-[#dfe5dc] bg-white p-6">
+          <section className="rounded-2xl border border-[#dfddf2] bg-white p-6">
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-lg font-semibold">Your open roles</h2>
@@ -86,7 +86,7 @@ export function CompanyDashboard() {
                   Manage roles and review candidate evidence.
                 </p>
               </div>
-              <Link href="#" className="text-sm font-semibold text-[#286554]">
+              <Link href="#" className="text-sm font-semibold text-[#472af8]">
                 View all <ArrowUpRight className="inline" size={15} />
               </Link>
             </div>
@@ -98,13 +98,13 @@ export function CompanyDashboard() {
                 >
                   <div>
                     <h3 className="font-medium">{job.title}</h3>
-                    <p className="mt-1 text-sm text-[#6f7f73]">
+                    <p className="mt-1 text-sm text-[#5f6174]">
                       {job.location} · {job.applicants} applicants
                     </p>
                   </div>
                   <div className="flex items-center gap-3">
                     <span
-                      className={`hidden rounded-full px-2.5 py-1 text-xs font-medium sm:block ${job.status === 'Active' ? 'bg-[#eaf4d1] text-[#286554]' : 'bg-[#f1f2ed] text-[#6f7f73]'}`}
+                      className={`hidden rounded-full px-2.5 py-1 text-xs font-medium sm:block ${job.status === 'Active' ? 'bg-[#e7e2ff] text-[#472af8]' : 'bg-[#f1f0f8] text-[#5f6174]'}`}
                     >
                       {job.status}
                     </span>
@@ -114,19 +114,19 @@ export function CompanyDashboard() {
               ))}
             </div>
           </section>
-          <section className="rounded-2xl bg-[#173d34] p-6 text-[#f5f3e9]">
-            <p className="text-sm font-medium uppercase tracking-[0.16em] text-[#c8e86b]">
+          <section className="rounded-2xl bg-[#321dae] p-6 text-white">
+            <p className="text-sm font-medium uppercase tracking-[0.16em] text-[#08c4f2]">
               Candidate intelligence
             </p>
             <h2 className="mt-4 text-2xl font-semibold leading-tight">
               Make every application more meaningful.
             </h2>
-            <p className="mt-3 text-sm leading-6 text-[#d7e2d6]">
+            <p className="mt-3 text-sm leading-6 text-[#e8e5ff]">
               Review evidence, behavioural signals, and role alignment in one structured profile.
             </p>
             <Button
               variant="outline"
-              className="mt-8 border-[#709478] bg-transparent text-[#f5f3e9] hover:bg-[#286554]"
+              className="mt-8 border-[#08c4f2] bg-transparent text-white hover:bg-[#472af8]"
             >
               Review candidates <ArrowUpRight />
             </Button>
@@ -149,9 +149,9 @@ function Stat({
   detail: string;
 }) {
   return (
-    <div className="rounded-2xl border border-[#dfe5dc] bg-white p-5">
-      <div className="flex items-center justify-between text-[#286554]">
-        <span className="grid size-9 place-items-center rounded-lg bg-[#eaf4d1]">{icon}</span>
+    <div className="rounded-2xl border border-[#dfddf2] bg-white p-5">
+      <div className="flex items-center justify-between text-[#472af8]">
+        <span className="grid size-9 place-items-center rounded-lg bg-[#e7e2ff]">{icon}</span>
         <ArrowUpRight size={16} />
       </div>
       <p className="mt-6 text-sm text-[#6f7f73]">{label}</p>
