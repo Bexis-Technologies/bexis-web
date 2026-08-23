@@ -15,7 +15,7 @@ export function CompanyAuthForm({ mode }: { mode: AuthMode }) {
   const [showPassword, setShowPassword] = useState(false);
 
   return (
-    <main className="grid min-h-screen bg-[#f8f8ff] text-[#15122a] lg:grid-cols-[0.9fr_1.1fr]">
+    <main className="grid min-h-screen bg-[#f8f8ff] text-[#15122a] lg:grid-cols-[3fr_7fr]">
       <section className="relative hidden overflow-hidden bg-[#321dae] p-12 text-white lg:flex lg:flex-col lg:justify-between">
         <div className="absolute -right-24 -top-24 size-80 rounded-full border border-[#08c4f2]/25" />
         <div className="absolute -bottom-48 -left-32 size-[28rem] rounded-full border border-[#893efb]/30" />
