@@ -220,7 +220,7 @@ export function CompanyAuthForm({ mode }: { mode: AuthMode }) {
             )}
             {!isSignup && (
               <div className="flex justify-end">
-                <Link href="#" className="text-sm font-medium text-[#472af8] hover:underline">
+                <Link href="#" className="text-sm font-medium text-[#321dae] hover:underline">
                   Forgot password?
                 </Link>
               </div>
@@ -228,7 +228,7 @@ export function CompanyAuthForm({ mode }: { mode: AuthMode }) {
             <Button
               type="submit"
               size="lg"
-              className="h-11 w-full bg-[#472af8] text-white hover:bg-[#893efb]"
+              className="h-11 w-full bg-[#321dae] text-white hover:bg-[#472af8]"
             >
               {isSignup ? 'Continue to setup' : 'Sign in'}
               <ArrowRight />
@@ -238,7 +238,7 @@ export function CompanyAuthForm({ mode }: { mode: AuthMode }) {
             {isSignup ? 'Already have an account?' : 'New to BEXIS?'}{' '}
             <Link
               href={isSignup ? '/company/login' : '/company/signup'}
-              className="font-semibold text-[#472af8] hover:underline"
+              className="font-semibold text-[#321dae] hover:underline"
             >
               {isSignup ? 'Sign in' : 'Create an account'}
             </Link>
