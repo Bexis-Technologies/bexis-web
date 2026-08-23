@@ -33,19 +33,37 @@ export function CompanyAuthForm({ mode }: { mode: AuthMode }) {
           BEXIS
         </Link>
         <div className="relative max-w-md">
-          <p className="mb-5 text-sm font-medium uppercase tracking-[0.2em] text-[#08c4f2]">
-            For hiring teams
+          <p className="mb-4 text-3xl font-semibold leading-tight tracking-[-0.03em]">
+            Beyond the résumé.
           </p>
           <h1 className="text-5xl font-semibold leading-[1.05] tracking-[-0.04em]">
-            Hire beyond the resume.
+            Hire with confidence.
           </h1>
-          <p className="mt-6 max-w-sm text-lg leading-7 text-[#e8e5ff]">
-            Bring experience, evidence, and behaviour into one clearer candidate picture.
+          <p className="mt-3 text-lg font-medium text-[#08c4f2]">Based on evidence.</p>
+          <p className="mt-5 max-w-sm text-base leading-7 text-[#e8e5ff]">
+            Create a structured, evidence-based hiring process in minutes. BEXIS automatically
+            generates behavioral assessments, analyzes candidate responses, and gives your team
+            structured insights so humans can make better decisions.
           </p>
+          <ul className="mt-6 space-y-3 text-sm leading-5 text-[#e8e5ff]">
+            {[
+              'Define your company values and hiring philosophy',
+              'Create jobs with behavioral competencies',
+              'AI generates and adapts assessment questions',
+              'Review structured candidate intelligence profiles',
+              'Your team always makes the final call',
+            ].map((item) => (
+              <li key={item} className="flex items-start gap-2">
+                <Check size={16} className="mt-0.5 shrink-0 text-[#08c4f2]" />
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
-        <div className="relative flex items-center gap-2 text-sm text-[#e8e5ff]">
-          <Check size={16} className="text-[#08c4f2]" /> Human decisions, supported by evidence
-        </div>
+        <p className="relative max-w-md text-xs leading-5 text-[#e8e5ff]">
+          BEXIS insights are generated from available application, evidence and assessment
+          information and are intended to support—not replace—human hiring decisions.
+        </p>
       </section>
 
       <section className="flex items-center justify-center px-6 py-12 sm:px-12">
