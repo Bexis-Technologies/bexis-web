@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, Building2, Check } from 'lucide-react';
+import Image from 'next/image';
+import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { useState } from 'react';
 
 import { Button } from '@/components/ui/button';
@@ -17,9 +18,13 @@ export function CompanyOnboarding() {
     <main className="min-h-screen bg-[#f8f8ff] text-[#15122a]">
       <header className="flex items-center justify-between border-b border-[#dfddf2] bg-white px-6 py-4 sm:px-10">
         <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight">
-          <span className="grid size-8 place-items-center rounded-lg bg-[#321dae] text-[#08c4f2]">
-            <Building2 size={17} />
-          </span>
+          <Image
+            src="/BEXIS%20LOGO.PNG"
+            alt="BEXIS"
+            width={32}
+            height={32}
+            className="rounded-lg"
+          />
           BEXIS
         </Link>
         <span className="text-sm text-[#5f6174]">

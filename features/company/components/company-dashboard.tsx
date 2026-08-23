@@ -1,8 +1,8 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   ArrowUpRight,
   BriefcaseBusiness,
-  Building2,
   CheckCircle2,
   ChevronRight,
   Plus,
@@ -35,9 +35,13 @@ export function CompanyDashboard() {
           href="/company/dashboard"
           className="flex items-center gap-2 font-semibold tracking-tight"
         >
-          <span className="grid size-8 place-items-center rounded-lg bg-[#321dae] text-[#08c4f2]">
-            <Building2 size={17} />
-          </span>
+          <Image
+            src="/BEXIS%20LOGO.PNG"
+            alt="BEXIS"
+            width={32}
+            height={32}
+            className="rounded-lg"
+          />
           BEXIS
         </Link>
         <div className="flex items-center gap-3">

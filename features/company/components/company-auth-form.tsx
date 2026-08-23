@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight, Building2, Check, Eye, EyeOff } from 'lucide-react';
+import Image from 'next/image';
+import { ArrowRight, Check, Eye, EyeOff } from 'lucide-react';
 import { useState } from 'react';
 
 import { Button } from '@/components/ui/button';
@@ -22,9 +23,13 @@ export function CompanyAuthForm({ mode }: { mode: AuthMode }) {
           href="/"
           className="relative flex items-center gap-2 text-lg font-semibold tracking-tight"
         >
-          <span className="grid size-8 place-items-center rounded-lg bg-[#08c4f2] text-[#321dae]">
-            <Building2 size={17} />
-          </span>
+          <Image
+            src="/BEXIS%20LOGO.PNG"
+            alt="BEXIS"
+            width={32}
+            height={32}
+            className="rounded-lg"
+          />
           BEXIS
         </Link>
         <div className="relative max-w-md">
