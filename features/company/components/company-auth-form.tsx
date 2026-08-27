@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 
 type AuthMode = 'login' | 'signup';
+const EMAIL_PATTERN = '^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$';
 
 export function CompanyAuthForm({ mode }: { mode: AuthMode }) {
   const isSignup = mode === 'signup';
@@ -108,7 +109,15 @@ export function CompanyAuthForm({ mode }: { mode: AuthMode }) {
                 </label>
                 <label className="block space-y-2 text-sm font-medium">
                   Work email
-                  <Input name="email" type="email" placeholder="e.g. alex@company.com" required />
+                  <Input
+                    name="email"
+                    type="text"
+                    inputMode="email"
+                    pattern={EMAIL_PATTERN}
+                    title="Please enter a valid email address like name@example.com"
+                    placeholder="e.g. alex@company.com"
+                    required
+                  />
                 </label>
                 <label className="block space-y-2 text-sm font-medium">
                   Password
@@ -212,7 +221,15 @@ export function CompanyAuthForm({ mode }: { mode: AuthMode }) {
               <>
                 <label className="block space-y-2 text-sm font-medium">
                   Work email
-                  <Input name="email" type="email" placeholder="alex@company.com" required />
+                  <Input
+                    name="email"
+                    type="text"
+                    inputMode="email"
+                    pattern={EMAIL_PATTERN}
+                    title="Please enter a valid email address like name@example.com"
+                    placeholder="alex@company.com"
+                    required
+                  />
                 </label>
                 <label className="block space-y-2 text-sm font-medium">
                   Password
