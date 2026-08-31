@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { useState } from 'react';
 
@@ -13,14 +14,36 @@ const coreValues = ['Transparency', 'Customer Obsession', 'Continuous Learning',
 const competencies = ['Ownership', 'Accountability', 'Collaboration', 'Communication', 'Adaptability', 'Problem Solving', 'Leadership', 'Learning Mindset', 'Resilience', 'Strategic Thinking'];
 
 export function CompanyOnboarding() {
+  const router = useRouter();
   const [step, setStep] = useState(0);
+  const [companyValues, setCompanyValues] = useState(coreValues);
+  const [isAddingValue, setIsAddingValue] = useState(false);
+  const [newValue, setNewValue] = useState('');
   const [selectedCompetencies, setSelectedCompetencies] = useState(['Ownership', 'Accountability', 'Collaboration', 'Communication']);
   const [assessmentStyle, setAssessmentStyle] = useState('Text Assessment');
   const next = () => setStep((current) => Math.min(current + 1, steps.length - 1));
+  const previous = () => {
+    if (step === 0) {
+      router.push('/company/signup');
+      return;
+    }
+
+    setStep((current) => current - 1);
+  };
+  const addValue = () => {
+    const value = newValue.trim();
+
+    if (value && !companyValues.some((currentValue) => currentValue.toLowerCase() === value.toLowerCase())) {
+      setCompanyValues((currentValues) => [...currentValues, value]);
+    }
+
+    setNewValue('');
+    setIsAddingValue(false);
+  };
 
   return (
-    <main className="min-h-screen bg-[#f7f9fc] text-[#0f1b35]">
-      <header className="flex items-center justify-between border-b border-[#e3e8ef] bg-white px-6 py-3.5 sm:px-[12%]">
+    <main data-company-page className="min-h-screen bg-[var(--bexis-canvas)] text-[var(--bexis-text)]">
+      <header className="flex items-center justify-between border-b border-[var(--bexis-border)] bg-[var(--bexis-surface)] px-6 py-3.5 sm:px-[12%]">
         <Link href="/" className="flex items-center gap-1.5 font-semibold tracking-tight">
           <Image
             src="/BEXIS%20LOGO.PNG"
@@ -30,28 +53,28 @@ export function CompanyOnboarding() {
             className="h-6 w-auto object-contain"
           />
         </Link>
-        <span className="text-[12px] text-[#60718b]">Setting up your company account</span>
+        <span className="text-[12px] text-[var(--bexis-text-muted)]">Setting up your company account</span>
       </header>
       <div className="mx-auto max-w-[780px] px-5 py-8 sm:py-10">
         <div className="mb-8 flex items-start justify-center">
           {steps.map((label, index) => (
             <div key={label} className="flex items-start">
               <div className="flex w-[130px] flex-col items-center text-center">
-                <span className={`grid size-7 place-items-center rounded-full text-[12px] font-semibold ${index === step ? 'bg-[#2855d9] text-white ring-4 ring-[#dbe7ff]' : index < step ? 'bg-[#2855d9] text-white' : 'bg-[#e5ebf3] text-[#6b7b91]'}`}>
+                <span className={`grid size-7 place-items-center rounded-full text-[12px] font-semibold ${index === step ? 'bg-[var(--bexis-primary)] text-white ring-4 ring-[var(--bexis-focus)]' : index < step ? 'bg-[var(--bexis-primary)] text-white' : 'bg-slate-200 text-slate-500'}`}>
                   {index < step ? <Check size={14} /> : index + 1}
                 </span>
-                <span className={`mt-2 text-[11px] ${index === step ? 'font-medium text-[#2855d9]' : 'text-[#8a98ac]'}`}>{index === 0 ? 'Company Profile' : index === 1 ? 'Company Intelligence' : 'Hiring Preferences'}</span>
+                <span className={`mt-2 text-[11px] ${index === step ? 'font-medium text-[var(--bexis-primary)]' : 'text-slate-400'}`}>{index === 0 ? 'Company Profile' : index === 1 ? 'Company Intelligence' : 'Hiring Preferences'}</span>
               </div>
               {index < steps.length - 1 ? <span className="mt-3 h-px w-[70px] bg-[#dbe3ee]" /> : null}
             </div>
           ))}
         </div>
 
-        <section className="rounded-xl border border-[#dfe6ee] bg-white p-6 shadow-[0_1px_3px_rgba(15,23,42,0.08)] sm:p-7">
+        <section className="rounded-xl border border-[var(--bexis-border)] bg-[var(--bexis-surface)] p-6 shadow-[0_1px_3px_rgba(15,23,42,0.08)] sm:p-7">
           {step === 0 && (
             <>
               <h2 className="text-[18px] font-semibold tracking-[-0.02em]">Company Profile</h2>
-              <p className="mt-1 text-[12px] text-[#60718b]">Tell us about your company. This helps personalize the BEXIS experience.</p>
+              <p className="mt-1 text-[12px] text-[var(--bexis-text-muted)]">Tell us about your company. This helps personalize the BEXIS experience.</p>
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 <label className="space-y-2 text-sm font-medium sm:col-span-2">
                   <span className="text-[12px] text-[#334155]">Company Name</span>
@@ -88,8 +111,8 @@ export function CompanyOnboarding() {
           {step === 1 && (
             <>
               <h2 className="text-[18px] font-semibold tracking-[-0.02em]">Company Intelligence</h2>
-              <p className="mt-1 text-[12px] text-[#60718b]">BEXIS uses this context to generate role-aligned behavioral assessments and evaluate candidate alignment.</p>
-              <div className="mt-2 rounded-lg border border-[#b9d5ff] bg-[#eff6ff] px-2.5 py-2 text-[11px] leading-4 text-[#2855d9]">
+              <p className="mt-1 text-[12px] text-[var(--bexis-text-muted)]">BEXIS uses this context to generate role-aligned behavioral assessments and evaluate candidate alignment.</p>
+              <div className="mt-2 rounded-lg border border-blue-200 bg-[var(--bexis-primary-subtle)] px-2.5 py-2 text-[11px] leading-4 text-[var(--bexis-primary)]">
                 This information directly influences the behavioral questions BEXIS generates for each role. The more specific you are, the more relevant the assessments become.
               </div>
               <div className="mt-4 space-y-4">
@@ -110,12 +133,34 @@ export function CompanyOnboarding() {
                 <div className="space-y-2">
                   <div className="text-[12px] font-medium text-[#334155]">Core Values</div>
                   <div className="flex flex-wrap gap-2">
-                    {coreValues.map((value) => (
-                      <span key={value} className="rounded-md border border-[#b9d5ff] bg-[#eff6ff] px-2 py-1 text-[11px] text-[#2855d9]">
+                    {companyValues.map((value) => (
+                      <span key={value} className="rounded-md border border-blue-200 bg-[var(--bexis-primary-subtle)] px-2 py-1 text-[11px] text-[var(--bexis-primary)]">
                         {value} ×
                       </span>
                     ))}
-                    <button type="button" className="rounded-md border border-dashed border-[#cbd8e8] px-2 py-1 text-[11px] text-[#8a98ac]">+ Add value</button>
+                    {isAddingValue ? (
+                      <form onSubmit={(event) => { event.preventDefault(); addValue(); }} className="flex items-center gap-1">
+                        <Input
+                          autoFocus
+                          value={newValue}
+                          onChange={(event) => setNewValue(event.target.value)}
+                          onBlur={addValue}
+                          placeholder="Add value"
+                          className="h-7 w-28 border-[#cbd8e8] px-2 text-[11px]"
+                        />
+                        <button type="submit" className="rounded-md bg-[var(--bexis-primary)] px-2 py-1 text-[11px] font-medium text-white">
+                          Add
+                        </button>
+                      </form>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setIsAddingValue(true)}
+                        className="rounded-md border border-dashed border-[#cbd8e8] px-2 py-1 text-[11px] text-[#8a98ac] hover:border-[var(--bexis-primary)] hover:text-[var(--bexis-primary)]"
+                      >
+                        + Add value
+                      </button>
+                    )}
                   </div>
                 </div>
                 <label className="block space-y-2 text-sm font-medium">
@@ -149,7 +194,7 @@ export function CompanyOnboarding() {
                           key={competency}
                           type="button"
                           onClick={() => setSelectedCompetencies((current) => isSelected ? current.filter((item) => item !== competency) : [...current, competency])}
-                          className={`rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors ${isSelected ? 'border-[#2855d9] bg-[#2855d9] text-white' : 'border-[#cbd8e8] bg-white text-[#40536c] hover:border-[#2855d9]'}`}
+                          className={`rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors ${isSelected ? 'border-[var(--bexis-primary)] bg-[var(--bexis-primary)] text-white' : 'border-slate-300 bg-white text-slate-600 hover:border-[var(--bexis-primary)]'}`}
                         >
                           {competency}
                         </button>
@@ -169,7 +214,7 @@ export function CompanyOnboarding() {
                         key={title}
                         type="button"
                         onClick={() => setAssessmentStyle(title)}
-                        className={`min-h-[104px] rounded-xl border p-3 text-left transition-colors ${assessmentStyle === title ? 'border-2 border-[#2855d9] bg-[#eff6ff]' : 'border-[#dbe3ee] bg-white hover:border-[#9dbcf5]'}`}
+                        className={`min-h-[104px] rounded-xl border p-3 text-left transition-colors ${assessmentStyle === title ? 'border-2 border-[var(--bexis-primary)] bg-[var(--bexis-primary-subtle)]' : 'border-slate-200 bg-white hover:border-blue-300'}`}
                       >
                         <span className="text-[18px]">{icon}</span>
                         <div className="mt-2 text-[12px] font-semibold text-slate-900">{title}</div>
@@ -196,21 +241,20 @@ export function CompanyOnboarding() {
               </div>
             </>
           )}
-          <div className="mt-5 flex justify-end border-t border-[#edf1f5] pt-4">
+          <div className="mt-5 flex items-center gap-3 border-t border-[#edf1f5] pt-4">
             <Button
               variant="ghost"
-              disabled={step === 0}
-              onClick={() => setStep((current) => Math.max(current - 1, 0))}
+              onClick={previous}
             >
               <ArrowLeft /> Back
             </Button>
             {step < 2 ? (
-              <Button onClick={next} className="w-full bg-[#2855d9] text-white hover:bg-[#1d4ed8]">
+              <Button onClick={next} className="flex-1 bg-[var(--bexis-primary)] text-white hover:bg-[var(--bexis-primary-hover)]">
                 {step === 0 ? 'Next: Company Intelligence' : 'Next: Hiring Preferences'} <ArrowRight />
               </Button>
             ) : (
-              <Link href="/company/dashboard" className="w-full">
-                <Button className="w-full bg-[#2855d9] text-white hover:bg-[#1d4ed8]">
+              <Link href="/company/dashboard" className="flex-1">
+                <Button className="w-full bg-[var(--bexis-primary)] text-white hover:bg-[var(--bexis-primary-hover)]">
                   Complete Setup <ArrowRight />
                 </Button>
               </Link>

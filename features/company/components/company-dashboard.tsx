@@ -1,3 +1,5 @@
+'use client';
+
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -9,11 +11,14 @@ import {
   ChevronRight,
   FileText,
   MessageSquareText,
+  Menu,
   Plus,
   Sparkles,
   Users,
+  X,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+import { useEffect, useState } from 'react';
 
 import { Button } from '@/components/ui/button';
 
@@ -28,7 +33,7 @@ const navItems = [
   { label: 'Evidence', href: '/company/applications' },
   { label: 'Insights', href: '/company/reports' },
   { label: 'Reports', href: '/company/reports' },
-  { label: 'Team', href: '/company/dashboard?tab=settings' },
+  { label: 'Team', href: '/company/team' },
   { label: 'Settings', href: '/company/dashboard?tab=settings' },
 ];
 
@@ -103,12 +108,30 @@ const settingsSections = [
 
 export function CompanyDashboard({ initialView = 'dashboard' }: { initialView?: DashboardView }) {
   const isSettingsView = initialView === 'settings';
+  const [isNavigationOpen, setIsNavigationOpen] = useState(false);
+  const [automationRuleStates, setAutomationRuleStates] = useState<Record<string, boolean>>(() =>
+    Object.fromEntries(automationRules.map((rule) => [rule.title, rule.enabled])),
+  );
+
+  useEffect(() => {
+    if (!isNavigationOpen) {
+      return;
+    }
+
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      document.body.style.overflow = originalOverflow;
+    };
+  }, [isNavigationOpen]);
 
   if (isSettingsView) {
     return (
-      <main className="flex min-h-screen bg-[#edf1f6] text-[#1f2937]">
-        <aside className="flex w-[240px] flex-col justify-between bg-[#071a2d] px-4 py-5 text-white">
-          <div>
+      <main data-company-page className="flex min-h-screen bg-[#edf1f6] text-[#1f2937]">
+        {isNavigationOpen ? <button type="button" aria-label="Close navigation menu" onClick={() => setIsNavigationOpen(false)} className="fixed inset-0 z-20 bg-slate-950/50" /> : null}
+        <aside className={`fixed inset-y-0 left-0 z-30 flex w-[240px] -translate-x-full flex-col overflow-hidden bg-[#071a2d] px-4 py-5 text-white transition-transform ${isNavigationOpen ? 'translate-x-0' : ''}`}>
+          <div className="min-h-0 flex-1 overflow-y-auto">
             <div className="mb-7 flex items-center gap-3 px-2">
               <div className="grid size-8 place-items-center rounded-lg bg-[#0e2a45] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)]">
                 <Image src="/BEXIS%20LOGO.PNG" alt="BEXIS" width={18} height={18} className="rounded-md" />
@@ -117,6 +140,7 @@ export function CompanyDashboard({ initialView = 'dashboard' }: { initialView?: 
                 <div className="text-[11px] font-semibold tracking-tight text-white">BEXIS</div>
                 <div className="text-[10px] text-slate-300">Beyond the résumé.</div>
               </div>
+              <button type="button" aria-label="Close navigation menu" onClick={() => setIsNavigationOpen(false)} className="ml-auto grid size-8 place-items-center rounded-lg text-slate-300 hover:bg-white/10 hover:text-white"><X className="size-4" /></button>
             </div>
 
             <div className="mb-5 px-2 text-[10px] font-semibold tracking-[0.22em] text-slate-400 uppercase">
@@ -128,6 +152,7 @@ export function CompanyDashboard({ initialView = 'dashboard' }: { initialView?: 
                 <Link
                   key={item.label}
                   href={item.href}
+                  onClick={() => setIsNavigationOpen(false)}
                   className={[
                     'flex items-center justify-between rounded-xl px-3 py-2.5 text-[15px] font-medium transition-colors',
                     item.label === 'Settings'
@@ -157,12 +182,15 @@ export function CompanyDashboard({ initialView = 'dashboard' }: { initialView?: 
           </div>
         </aside>
 
-        <div className="flex-1 bg-[#edf1f6] px-6 py-6">
+        <div className="min-w-0 flex-1 bg-[#edf1f6] px-4 py-5 sm:px-6 sm:py-6">
           <div className="mx-auto max-w-[1200px]">
             <header className="mb-6 flex items-center justify-between">
-              <div>
+              <div className="flex min-w-0 items-center gap-3">
+                <button type="button" aria-label="Open navigation menu" onClick={() => setIsNavigationOpen(true)} className="grid size-10 shrink-0 place-items-center rounded-lg border border-[#dfe6ef] bg-white text-slate-700"><Menu className="size-5" /></button>
+                <div>
                 <h1 className="text-[28px] font-semibold tracking-[-0.05em] text-slate-900">Settings</h1>
                 <p className="mt-1 text-[13px] text-slate-500">TechNova · Team preferences</p>
+                </div>
               </div>
               <Link href="/company/dashboard" className="inline-flex items-center gap-2 rounded-xl border border-[#dfe6ef] bg-white px-4 py-2.5 text-sm font-medium text-slate-700 shadow-sm hover:bg-slate-50">
                 Back to dashboard
@@ -190,15 +218,22 @@ export function CompanyDashboard({ initialView = 'dashboard' }: { initialView?: 
                       <button
                         type="button"
                         aria-label={rule.title}
+                        aria-pressed={automationRuleStates[rule.title]}
+                        onClick={() =>
+                          setAutomationRuleStates((currentStates) => ({
+                            ...currentStates,
+                            [rule.title]: !currentStates[rule.title],
+                          }))
+                        }
                         className={[
                           'relative inline-flex h-6 w-11 items-center rounded-full transition-colors',
-                          rule.enabled ? 'bg-[#1f4fe9]' : 'bg-[#dfe6ef]',
+                          automationRuleStates[rule.title] ? 'bg-[#1f4fe9]' : 'bg-[#dfe6ef]',
                         ].join(' ')}
                       >
                         <span
                           className={[
                             'inline-block h-4 w-4 rounded-full bg-white transition-transform',
-                            rule.enabled ? 'translate-x-6' : 'translate-x-1',
+                            automationRuleStates[rule.title] ? 'translate-x-6' : 'translate-x-1',
                           ].join(' ')}
                         />
                       </button>
@@ -233,9 +268,10 @@ export function CompanyDashboard({ initialView = 'dashboard' }: { initialView?: 
   }
 
   return (
-    <main className="flex min-h-screen bg-[#edf1f6] text-[#1f2937]">
-      <aside className="flex w-[240px] flex-col justify-between bg-[#071a2d] px-4 py-5 text-white">
-        <div>
+    <main data-company-page className="flex min-h-screen bg-[#edf1f6] text-[#1f2937]">
+      {isNavigationOpen ? <button type="button" aria-label="Close navigation menu" onClick={() => setIsNavigationOpen(false)} className="fixed inset-0 z-20 bg-slate-950/50" /> : null}
+      <aside className={`fixed inset-y-0 left-0 z-30 flex w-[240px] -translate-x-full flex-col overflow-hidden bg-[#071a2d] px-4 py-5 text-white transition-transform ${isNavigationOpen ? 'translate-x-0' : ''}`}>
+        <div className="min-h-0 flex-1 overflow-y-auto">
           <div className="mb-7 flex items-center gap-3 px-2">
             <div className="grid size-8 place-items-center rounded-lg bg-[#0e2a45] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)]">
               <Image src="/BEXIS%20LOGO.PNG" alt="BEXIS" width={18} height={18} className="rounded-md" />
@@ -244,6 +280,7 @@ export function CompanyDashboard({ initialView = 'dashboard' }: { initialView?: 
               <div className="text-[11px] font-semibold tracking-tight text-white">BEXIS</div>
               <div className="text-[10px] text-slate-300">Beyond the résumé.</div>
             </div>
+            <button type="button" aria-label="Close navigation menu" onClick={() => setIsNavigationOpen(false)} className="ml-auto grid size-8 place-items-center rounded-lg text-slate-300 hover:bg-white/10 hover:text-white"><X className="size-4" /></button>
           </div>
 
           <div className="mb-5 px-2 text-[10px] font-semibold tracking-[0.22em] text-slate-400 uppercase">
@@ -254,7 +291,8 @@ export function CompanyDashboard({ initialView = 'dashboard' }: { initialView?: 
             {navItems.map((item) => (
               <Link
                 key={item.label}
-                  href={item.href}
+                href={item.href}
+                onClick={() => setIsNavigationOpen(false)}
                 className={[
                   'flex items-center justify-between rounded-xl px-3 py-2.5 text-[15px] font-medium transition-colors',
                   item.active
@@ -284,12 +322,15 @@ export function CompanyDashboard({ initialView = 'dashboard' }: { initialView?: 
         </div>
       </aside>
 
-      <div className="flex-1 bg-[#edf1f6] px-6 py-6">
+      <div className="min-w-0 flex-1 bg-[#edf1f6] px-4 py-5 sm:px-6 sm:py-6">
         <div className="mx-auto max-w-[1400px]">
           <header className="mb-6 flex items-center justify-between">
-            <div>
+            <div className="flex min-w-0 items-center gap-3">
+              <button type="button" aria-label="Open navigation menu" onClick={() => setIsNavigationOpen(true)} className="grid size-10 shrink-0 place-items-center rounded-lg border border-[#dfe6ef] bg-white text-slate-700"><Menu className="size-5" /></button>
+              <div>
               <h1 className="text-[28px] font-semibold tracking-[-0.05em] text-slate-900">HR Dashboard</h1>
               <p className="mt-1 text-[13px] text-slate-500">TechNova · Hiring overview for August 2026</p>
+              </div>
             </div>
             <Button className="inline-flex items-center gap-2 rounded-xl bg-[#1f4fe9] px-4 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-[#1c45d6]">
               <Plus className="size-4" /> Create Job

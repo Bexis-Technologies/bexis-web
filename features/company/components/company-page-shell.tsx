@@ -1,3 +1,5 @@
+'use client';
+
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -11,8 +13,10 @@ import {
   Settings,
   UserRound,
   Users,
+  Menu,
+  X,
 } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 
 const navItems = [
   { label: 'Overview', href: '/company/dashboard', icon: LayoutGrid },
@@ -23,7 +27,7 @@ const navItems = [
   { label: 'Evidence', href: '/company/applications', icon: FileCheck2 },
   { label: 'Insights', href: '/company/reports', icon: Lightbulb },
   { label: 'Reports', href: '/company/reports', icon: BarChart3 },
-  { label: 'Team', href: '/company/dashboard?tab=settings', icon: UserRound },
+  { label: 'Team', href: '/company/team', icon: UserRound },
   { label: 'Settings', href: '/company/dashboard?tab=settings', icon: Settings },
 ];
 
@@ -35,15 +39,26 @@ export function CompanyPageShell({
 }: {
   title: string;
   subtitle?: string;
-  active: 'dashboard' | 'jobs' | 'applications' | 'candidates' | 'interviews' | 'reports' | 'settings';
+  active: 'dashboard' | 'jobs' | 'applications' | 'candidates' | 'interviews' | 'reports' | 'team' | 'settings';
   children: ReactNode;
 }) {
+  const [isNavigationOpen, setIsNavigationOpen] = useState(false);
+
   return (
-    <main className="flex min-h-screen bg-[#edf1f6] text-[#0f172a]">
-      <aside className="flex w-[240px] flex-col justify-between bg-[#071a2d] px-4 py-5 text-white">
-        <div>
-          <div className="mb-7 flex items-center gap-3 px-2">
-            <div className="grid size-8 place-items-center rounded-lg bg-[#0e2a45] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)]">
+    <main data-company-page className="flex min-h-screen bg-[var(--bexis-canvas)] text-[var(--bexis-text)]">
+      {isNavigationOpen ? (
+        <button
+          type="button"
+          aria-label="Close navigation menu"
+          onClick={() => setIsNavigationOpen(false)}
+          className="fixed inset-0 z-40 bg-slate-950/50"
+        />
+      ) : null}
+      <aside className={`fixed inset-y-0 left-0 z-50 flex w-[240px] -translate-x-full flex-col bg-[var(--bexis-sidebar)] px-4 py-5 text-white transition-transform ${isNavigationOpen ? 'translate-x-0' : ''}`}>
+        <div className="min-h-0 flex-1 overflow-y-auto">
+          <div className="mb-7 flex items-center justify-between gap-3 px-2">
+            <div className="flex items-center gap-3">
+            <div className="grid size-8 place-items-center rounded-lg bg-[var(--bexis-sidebar-raised)] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)]">
               <Image
                 src="/BEXIS%20LOGO.PNG"
                 alt="BEXIS"
@@ -56,6 +71,15 @@ export function CompanyPageShell({
               <div className="text-[11px] font-semibold tracking-tight text-white">BEXIS</div>
               <div className="text-[10px] text-slate-300">Beyond the résumé.</div>
             </div>
+            </div>
+            <button
+              type="button"
+              aria-label="Close navigation menu"
+              onClick={() => setIsNavigationOpen(false)}
+              className="grid size-8 place-items-center rounded-lg text-slate-300 hover:bg-white/10 hover:text-white"
+            >
+              <X className="size-4" />
+            </button>
           </div>
 
           <div className="mb-5 px-2 text-[10px] font-semibold tracking-[0.22em] text-slate-400 uppercase">
@@ -72,16 +96,18 @@ export function CompanyPageShell({
                 (active === 'candidates' && item.href === '/company/candidates') ||
                 (active === 'interviews' && item.href === '/company/interviews') ||
                 (active === 'reports' && item.href === '/company/reports') ||
+                (active === 'team' && item.href === '/company/team') ||
                 (active === 'settings' && item.href === '/company/dashboard?tab=settings');
 
               return (
                 <Link
                   key={item.label}
                   href={item.href}
+                  onClick={() => setIsNavigationOpen(false)}
                   className={[
                     'flex items-center justify-between rounded-xl px-3 py-2.5 text-[15px] font-medium transition-colors',
                     isActive
-                      ? 'bg-[#1d4ed8] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.04)]'
+                      ? 'bg-[var(--bexis-primary)] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.04)]'
                       : 'text-slate-300 hover:bg-white/5 hover:text-white',
                   ].join(' ')}
                 >
@@ -111,16 +137,26 @@ export function CompanyPageShell({
         </div>
       </aside>
 
-      <div className="flex-1 bg-[#edf1f6] px-6 py-6">
+      <div className="min-w-0 flex-1 bg-[var(--bexis-canvas)] px-4 py-5 sm:px-6 sm:py-6">
         <div className="mx-auto max-w-[1400px]">
           <header className="mb-6 flex items-center justify-between">
-            <div>
+            <div className="flex min-w-0 items-center gap-3">
+              <button
+                type="button"
+                aria-label="Open navigation menu"
+                onClick={() => setIsNavigationOpen(true)}
+                className="grid size-10 shrink-0 place-items-center rounded-lg border border-[var(--bexis-border)] bg-[var(--bexis-surface)] text-[var(--bexis-text)]"
+              >
+                <Menu className="size-5" />
+              </button>
+              <div className="min-w-0">
               <h1 className="text-[28px] font-semibold tracking-[-0.05em] text-slate-900">{title}</h1>
               {subtitle ? <p className="mt-1 text-[13px] text-slate-500">{subtitle}</p> : null}
+              </div>
             </div>
             <Link
               href="/company/jobs"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#1f4fe9] px-4 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-[#1c45d6]"
+              className="inline-flex items-center gap-2 rounded-xl bg-[var(--bexis-primary)] px-4 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-[var(--bexis-primary-hover)]"
             >
               + Create Job
             </Link>
