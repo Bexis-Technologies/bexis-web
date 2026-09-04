@@ -7,7 +7,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
+  --font-sans: var(--font-raleway);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -49,6 +49,18 @@
 }
 
 :root {
+  --bexis-canvas: #edf1f6;
+  --bexis-surface: #ffffff;
+  --bexis-surface-muted: #f8fafc;
+  --bexis-sidebar: #071a2d;
+  --bexis-sidebar-raised: #0e2a45;
+  --bexis-primary: #1f4fe9;
+  --bexis-primary-hover: #1c45d6;
+  --bexis-primary-subtle: #eef2ff;
+  --bexis-text: #0f172a;
+  --bexis-text-muted: #64748b;
+  --bexis-border: #dfe6ef;
+  --bexis-focus: #dbe7ff;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -84,6 +96,14 @@
 }
 
 .dark {
+  --bexis-canvas: #0b0f17;
+  --bexis-surface: #0f172a;
+  --bexis-surface-muted: #111c2f;
+  --bexis-text: #f8fafc;
+  --bexis-text-muted: #94a3b8;
+  --bexis-border: #1e293b;
+  --bexis-focus: #1e3a5f;
+  --bexis-primary-subtle: #172554;
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
@@ -127,4 +147,103 @@
   html {
     @apply font-sans;
   }
+}
+
+html:not(.dark) [data-auth-page] {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+html:not(.dark) [data-auth-page] > section:last-child {
+  background: #f8fafc;
+}
+
+html:not(.dark) [data-auth-page] > section:last-child h2 {
+  color: #0f172a;
+}
+
+html:not(.dark) [data-auth-page] > section:last-child label,
+html:not(.dark) [data-auth-page] > section:last-child label span,
+html:not(.dark) [data-auth-page] > section:last-child p,
+html:not(.dark) [data-auth-page] > section:last-child div {
+  color: #475569;
+}
+
+html:not(.dark) [data-auth-page] > section:last-child input,
+html:not(.dark) [data-auth-page] > section:last-child select {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+html:not(.dark) [data-auth-page] > section:last-child input::placeholder {
+  color: #94a3b8;
+}
+
+[data-auth-page] > section {
+  isolation: isolate;
+}
+
+[data-auth-page] > section::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  content: '';
+  background-image: url('/bexis-wordmark.png');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: min(88%, 36rem) auto;
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+[data-auth-page] > section > :not(.absolute) {
+  position: relative;
+  z-index: 1;
+}
+
+html:not(.dark) [data-auth-page] > section::before {
+  opacity: 0.1;
+}
+
+html.dark [data-company-page],
+html.dark [data-company-page] > div {
+  background-color: #0b0f17;
+  color: #e2e8f0;
+}
+
+html.dark [data-company-page] [class~='bg-white'],
+html.dark [data-company-page] [class~='bg-[#f8fafb]'],
+html.dark [data-company-page] [class~='bg-[#fafbfc]'] {
+  background-color: #0f172a;
+}
+
+html.dark [data-company-page] [class~='border-[#dfe6ef]'],
+html.dark [data-company-page] [class~='border-[#edf1f5]'] {
+  border-color: #1e293b;
+}
+
+html.dark [data-company-page] [class~='text-slate-900'] {
+  color: #f8fafc;
+}
+
+html.dark [data-company-page] [class~='text-slate-700'],
+html.dark [data-company-page] [class~='text-slate-600'],
+html.dark [data-company-page] [class~='text-slate-500'] {
+  color: #94a3b8;
+}
+
+html.dark [data-company-page] input,
+html.dark [data-company-page] textarea,
+html.dark [data-company-page] select {
+  background-color: #0b1220;
+  border-color: #334155;
+  color: #e2e8f0;
+}
+
+html.dark [data-company-page] [class~='text-[#334155]'],
+html.dark [data-company-page] [class~='text-[#60718b]'],
+html.dark [data-company-page] [class~='text-[#71839c]'],
+html.dark [data-company-page] [class~='text-[#8a98ac]'] {
+  color: #cbd5e1;
 }
