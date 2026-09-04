@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import type { ReactNode } from 'react';
 import { Geist_Mono, Raleway } from 'next/font/google';
+import type { ReactNode } from 'react';
 import { ThemeToggle } from '@/components/shared/theme-toggle';
 import { ThemeProvider } from '@/providers/theme-provider';
 import './globals.css';
