@@ -3,7 +3,6 @@
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ThemeToggle } from '@/components/shared/theme-toggle';
 import {
   Search,
   MapPin,
@@ -267,7 +266,6 @@ export function LandingPage() {
           </nav>
 
           <div className="flex items-center gap-2.5">
-            <ThemeToggle />
             <Link
               href="/candidate/login"
               className="px-3 py-2 text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/60 rounded-xl transition-all"
