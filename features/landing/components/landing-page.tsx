@@ -3,7 +3,6 @@
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ThemeToggle } from '@/components/shared/theme-toggle';
 import {
   Search,
   MapPin,
@@ -267,7 +266,6 @@ export function LandingPage() {
           </nav>
 
           <div className="flex items-center gap-2.5">
-            <ThemeToggle />
             <Link
               href="/candidate/login"
               className="px-3 py-2 text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/60 rounded-xl transition-all"
@@ -326,7 +324,6 @@ export function LandingPage() {
                 Build Your Hiring Process
               </Link>
             </div>
-
           </div>
 
           {/* Right Column: Hero Interactive Preview Card */}
@@ -371,8 +368,12 @@ export function LandingPage() {
                     JD
                   </div>
                   <div>
-                    <h4 className="text-base font-bold text-slate-900 leading-tight dark:text-white">Jane Doe</h4>
-                    <p className="text-xs text-slate-500 mt-0.5 dark:text-slate-400">Senior Product Manager</p>
+                    <h4 className="text-base font-bold text-slate-900 leading-tight dark:text-white">
+                      Jane Doe
+                    </h4>
+                    <p className="text-xs text-slate-500 mt-0.5 dark:text-slate-400">
+                      Senior Product Manager
+                    </p>
                   </div>
                 </div>
                 <div className="px-3 py-1 rounded-full bg-emerald-100 border border-emerald-200 text-emerald-700 text-xs font-semibold flex items-center gap-1.5 dark:bg-emerald-950/80 dark:border-emerald-800/80 dark:text-emerald-400">
@@ -429,7 +430,9 @@ export function LandingPage() {
                   <div className="size-6 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-xs font-bold flex items-center justify-center mb-1">
                     ✓
                   </div>
-                  <span className="text-[10px] font-medium text-slate-600 dark:text-slate-300">Apply</span>
+                  <span className="text-[10px] font-medium text-slate-600 dark:text-slate-300">
+                    Apply
+                  </span>
                 </div>
                 <div className="flex flex-col items-center">
                   <div className="size-6 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-xs font-bold flex items-center justify-center mb-1">
@@ -475,7 +478,10 @@ export function LandingPage() {
       </section>
 
       {/* CORE PRINCIPLES */}
-      <section id="principles" className="relative z-10 border-y border-slate-800/80 bg-slate-900/60 py-14 backdrop-blur-sm">
+      <section
+        id="principles"
+        className="relative z-10 border-y border-slate-800/80 bg-slate-900/60 py-14 backdrop-blur-sm"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mx-auto mb-10 max-w-2xl space-y-2 text-center">
             <div className="text-xs font-bold uppercase tracking-widest text-cyan-400">
@@ -485,24 +491,49 @@ export function LandingPage() {
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {[
-              { icon: FileText, title: 'Experience', desc: 'CV tells us where someone has been.', color: 'text-blue-400' },
-              { icon: Search, title: 'Evidence', desc: 'Work shows what they have actually done.', color: 'text-cyan-400' },
-              { icon: Brain, title: 'Behaviour', desc: 'Assessment reveals how they approach situations.', color: 'text-purple-400' },
-              { icon: BarChart2, title: 'Alignment', desc: 'Role context makes evidence meaningful.', color: 'text-emerald-400' },
-              { icon: UserCheck, title: 'Human Decision', desc: 'People always make the final call.', color: 'text-amber-400' },
+              {
+                icon: FileText,
+                title: 'Experience',
+                desc: 'CV tells us where someone has been.',
+                color: 'text-blue-400',
+              },
+              {
+                icon: Search,
+                title: 'Evidence',
+                desc: 'Work shows what they have actually done.',
+                color: 'text-cyan-400',
+              },
+              {
+                icon: Brain,
+                title: 'Behaviour',
+                desc: 'Assessment reveals how they approach situations.',
+                color: 'text-purple-400',
+              },
+              {
+                icon: BarChart2,
+                title: 'Alignment',
+                desc: 'Role context makes evidence meaningful.',
+                color: 'text-emerald-400',
+              },
+              {
+                icon: UserCheck,
+                title: 'Human Decision',
+                desc: 'People always make the final call.',
+                color: 'text-amber-400',
+              },
             ].map((principle) => {
               const Icon = principle.icon;
               return (
-              <div
-                key={principle.title}
-                className="space-y-3 rounded-2xl border border-slate-800 bg-[#0f172a]/60 p-5 transition-all hover:-translate-y-1 hover:border-slate-700"
-              >
-                <div className="flex size-10 items-center justify-center rounded-xl border border-slate-800 bg-slate-900">
-                  <Icon className={`size-5 ${principle.color}`} />
+                <div
+                  key={principle.title}
+                  className="space-y-3 rounded-2xl border border-slate-800 bg-[#0f172a]/60 p-5 transition-all hover:-translate-y-1 hover:border-slate-700"
+                >
+                  <div className="flex size-10 items-center justify-center rounded-xl border border-slate-800 bg-slate-900">
+                    <Icon className={`size-5 ${principle.color}`} />
+                  </div>
+                  <h3 className="text-base font-bold text-white">{principle.title}</h3>
+                  <p className="text-xs leading-relaxed text-slate-400">{principle.desc}</p>
                 </div>
-                <h3 className="text-base font-bold text-white">{principle.title}</h3>
-                <p className="text-xs leading-relaxed text-slate-400">{principle.desc}</p>
-              </div>
               );
             })}
           </div>
@@ -729,8 +760,8 @@ export function LandingPage() {
               A better hiring process. For everyone.
             </h2>
             <p className="text-slate-400 text-base sm:text-lg leading-relaxed">
-              BEXIS structures the hiring process around evidence — not gut feel — giving
-              candidates a fair shot and giving employers the context to make better decisions.
+              BEXIS structures the hiring process around evidence — not gut feel — giving candidates
+              a fair shot and giving employers the context to make better decisions.
             </p>
           </div>
 
@@ -881,8 +912,8 @@ export function LandingPage() {
                 Hiring is more than a résumé match.
               </h2>
               <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
-                BEXIS combines CV analysis, work evidence, behavioral assessment, and role
-                alignment — giving hiring teams structured evidence to support better decisions.
+                BEXIS combines CV analysis, work evidence, behavioral assessment, and role alignment
+                — giving hiring teams structured evidence to support better decisions.
               </p>
 
               <div className="space-y-3.5 pt-2">
@@ -1081,4 +1112,3 @@ export function LandingPage() {
     </div>
   );
 }
-
