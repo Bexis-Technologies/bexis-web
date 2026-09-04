@@ -34,7 +34,7 @@ const candidateEvidence: CandidateEvidenceRecord[] = [
   { id: 'ev-3', title: 'AWS Certified Solutions Architect - Professional', type: 'certification', url: 'credly.com/org/aws/cert/109238', description: '', verifiedCompetency: 'Cloud Architecture & Reliability', verifiedScore: 'Verified', dateAdded: 'Jul 28, 2026' },
 ];
 
-export function getCandidateApplications(): CandidateApplicationRecord[] {
+export async function getCandidateApplications(): Promise<CandidateApplicationRecord[]> {
   return candidateApplications;
 }
 

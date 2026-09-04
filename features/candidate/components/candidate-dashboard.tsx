@@ -34,12 +34,14 @@ import {
   BarChart3,
   ShieldCheck,
 } from 'lucide-react';
-import { getCandidateApplications } from '../service';
-import { useCandidateDashboard, type DashboardTab, type EvidenceType } from '../hooks/use-candidate-dashboard';
+import { CandidateDashboardNav } from './candidate-dashboard-nav';
+import { useCandidateDashboard, type EvidenceType } from '../hooks/use-candidate-dashboard';
 
 export function CandidateDashboard() {
-  const candidateApplications = getCandidateApplications();
   const {
+    applications: candidateApplications,
+    isLoading,
+    error,
     activeTab,
     setActiveTab,
     showAssessmentModal,
@@ -61,6 +63,14 @@ export function CandidateDashboard() {
     evidenceList,
     handleAddEvidence,
   } = useCandidateDashboard();
+
+  if (isLoading) {
+    return <div className="grid min-h-screen place-items-center bg-[#0B0F17] text-sm text-slate-400">Loading your candidate workspace...</div>;
+  }
+
+  if (error) {
+    return <div className="grid min-h-screen place-items-center bg-[#0B0F17] px-6 text-center text-sm text-red-300">{error}</div>;
+  }
 
   return (
     <div className="min-h-screen bg-[#0B0F17] text-slate-100 flex flex-col font-sans">
@@ -143,45 +153,7 @@ export function CandidateDashboard() {
           </div>
 
           {/* Navigation Menu */}
-          <nav className="bg-[#0f172a] border border-slate-800 rounded-2xl p-3 space-y-1 shadow-xl">
-            {[
-              { id: 'overview', label: 'Overview', icon: LayoutGrid, badge: null },
-              { id: 'applications', label: 'My Applications', icon: FileText, badge: '3' },
-              { id: 'assessments', label: 'AI Assessments', icon: Brain, badge: '1' },
-              { id: 'evidence', label: 'Evidence & Portfolio', icon: FolderCheck, badge: `${evidenceList.length}` },
-              { id: 'jobs', label: 'Explore Roles', icon: Search, badge: '6' },
-            ].map((tab) => {
-              const Icon = tab.icon;
-              const isActive = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id as DashboardTab)}
-                  className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer ${
-                    isActive
-                      ? 'bg-cyan-500/10 border border-cyan-500/40 text-cyan-400'
-                      : 'text-slate-400 hover:bg-slate-900 hover:text-slate-200'
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <Icon className="size-4" />
-                    <span>{tab.label}</span>
-                  </div>
-                  {tab.badge && (
-                    <span
-                      className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${
-                        isActive
-                          ? 'bg-cyan-500 text-slate-950'
-                          : 'bg-slate-800 text-slate-300'
-                      }`}
-                    >
-                      {tab.badge}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </nav>
+          <CandidateDashboardNav activeTab={activeTab} evidenceCount={evidenceList.length} onTabChange={setActiveTab} />
         </aside>
 
         {/* MAIN CONTENT AREA */}
@@ -252,6 +224,7 @@ export function CandidateDashboard() {
                 </div>
 
                 <div className="space-y-4">
+                  {candidateApplications.length === 0 ? <p className="rounded-xl border border-dashed border-slate-700 px-4 py-8 text-center text-sm text-slate-400">You have not applied for any roles yet.</p> : null}
                   {candidateApplications.map((app) => (
                     <div
                       key={app.id}
@@ -353,6 +326,7 @@ export function CandidateDashboard() {
                 </div>
 
                 <div className="grid md:grid-cols-3 gap-4">
+                  {evidenceList.length === 0 ? <p className="md:col-span-3 rounded-xl border border-dashed border-slate-700 px-4 py-8 text-center text-sm text-slate-400">No supporting evidence has been added yet.</p> : null}
                   {evidenceList.map((item) => (
                     <div
                       key={item.id}
@@ -393,6 +367,7 @@ export function CandidateDashboard() {
               </div>
 
               <div className="space-y-4">
+                {candidateApplications.length === 0 ? <p className="rounded-xl border border-dashed border-slate-700 px-4 py-8 text-center text-sm text-slate-400">You have not applied for any roles yet.</p> : null}
                 {candidateApplications.map((app) => (
                   <div
                     key={app.id}

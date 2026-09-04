@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
-import { getCandidateEvidence } from '../service';
+import { getCandidateApplications, getCandidateEvidence } from '../service';
+import type { CandidateApplicationRecord } from '../service';
 import type { CandidateEvidenceRecord } from '../service';
 
 export type DashboardTab = 'overview' | 'applications' | 'assessments' | 'evidence' | 'jobs';
@@ -20,6 +21,28 @@ export function useCandidateDashboard() {
   const [evidenceUrl, setEvidenceUrl] = useState('');
   const [evidenceType, setEvidenceType] = useState<EvidenceType>('github');
   const [evidenceList, setEvidenceList] = useState<CandidateEvidenceRecord[]>(getCandidateEvidence);
+  const [applications, setApplications] = useState<CandidateApplicationRecord[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let isActive = true;
+
+    getCandidateApplications()
+      .then((nextApplications) => {
+        if (isActive) setApplications(nextApplications);
+      })
+      .catch(() => {
+        if (isActive) setError('We could not load your applications. Please try again.');
+      })
+      .finally(() => {
+        if (isActive) setIsLoading(false);
+      });
+
+    return () => {
+      isActive = false;
+    };
+  }, []);
 
   const handleAddEvidence = (event: React.FormEvent) => {
     event.preventDefault();
@@ -43,6 +66,9 @@ export function useCandidateDashboard() {
   };
 
   return {
+    applications,
+    isLoading,
+    error,
     activeTab,
     setActiveTab,
     showAssessmentModal,
