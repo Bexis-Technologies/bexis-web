@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -34,136 +34,33 @@ import {
   BarChart3,
   ShieldCheck,
 } from 'lucide-react';
-
-interface Application {
-  id: string;
-  roleTitle: string;
-  company: string;
-  logo: string;
-  logoBg: string;
-  location: string;
-  appliedDate: string;
-  currentStage: 'CV Review' | 'AI Interview' | 'Evidence Review' | 'Human Decision';
-  stageNumber: number;
-  status: 'Under Review' | 'Scheduled' | 'Completed' | 'Shortlisted' | 'Offered';
-  nextAction?: string;
-  assessmentDeadline?: string;
-}
-
-interface EvidenceItem {
-  id: string;
-  title: string;
-  type: 'github' | 'figma' | 'portfolio' | 'certification';
-  url: string;
-  verifiedCompetency: string;
-  verifiedScore: string;
-  dateAdded: string;
-}
-
-const CANDIDATE_APPLICATIONS: Application[] = [
-  {
-    id: 'app-1',
-    roleTitle: 'Senior Product Manager',
-    company: 'TechNova',
-    logo: 'TN',
-    logoBg: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30',
-    location: 'London, UK (Remote)',
-    appliedDate: 'Aug 24, 2026',
-    currentStage: 'AI Interview',
-    stageNumber: 3,
-    status: 'Scheduled',
-    nextAction: 'Complete AI Behavioral Assessment',
-    assessmentDeadline: 'Aug 31, 2026',
-  },
-  {
-    id: 'app-2',
-    roleTitle: 'Backend Engineer',
-    company: 'CodeCore',
-    logo: 'CC',
-    logoBg: 'bg-blue-500/20 text-blue-400 border-blue-500/30',
-    location: 'Berlin, Germany',
-    appliedDate: 'Aug 20, 2026',
-    currentStage: 'Evidence Review',
-    stageNumber: 4,
-    status: 'Under Review',
-    nextAction: 'Hiring team evaluating GitHub evidence',
-  },
-  {
-    id: 'app-3',
-    roleTitle: 'UI/UX Designer',
-    company: 'PixelWorks',
-    logo: 'PW',
-    logoBg: 'bg-pink-500/20 text-pink-400 border-pink-500/30',
-    location: 'Amsterdam, Netherlands',
-    appliedDate: 'Aug 18, 2026',
-    currentStage: 'Human Decision',
-    stageNumber: 5,
-    status: 'Shortlisted',
-    nextAction: 'Final interview invite pending',
-  },
-];
-
-const CANDIDATE_EVIDENCE: EvidenceItem[] = [
-  {
-    id: 'ev-1',
-    title: 'E-commerce Microservices Architecture',
-    type: 'github',
-    url: 'github.com/alexrivera/ecommerce-microservices',
-    verifiedCompetency: 'Ownership & Systems Design',
-    verifiedScore: '92%',
-    dateAdded: 'Aug 15, 2026',
-  },
-  {
-    id: 'ev-2',
-    title: 'Design System & Component Library',
-    type: 'figma',
-    url: 'figma.com/@alexrivera/design-system-2026',
-    verifiedCompetency: 'Collaboration & Usability',
-    verifiedScore: '89%',
-    dateAdded: 'Aug 10, 2026',
-  },
-  {
-    id: 'ev-3',
-    title: 'AWS Certified Solutions Architect - Professional',
-    type: 'certification',
-    url: 'credly.com/org/aws/cert/109238',
-    verifiedCompetency: 'Cloud Architecture & Reliability',
-    verifiedScore: 'Verified',
-    dateAdded: 'Jul 28, 2026',
-  },
-];
+import { getCandidateApplications } from '../service';
+import { useCandidateDashboard, type DashboardTab, type EvidenceType } from '../hooks/use-candidate-dashboard';
 
 export function CandidateDashboard() {
-  const [activeTab, setActiveTab] = useState<'overview' | 'applications' | 'assessments' | 'evidence' | 'jobs'>('overview');
-  const [showAssessmentModal, setShowAssessmentModal] = useState(false);
-  const [assessmentStep, setAssessmentStep] = useState(1);
-  const [assessmentAnswers, setAssessmentAnswers] = useState<Record<number, string>>({});
-  const [isAssessmentSubmitted, setIsAssessmentSubmitted] = useState(false);
-  const [showAddEvidenceModal, setShowAddEvidenceModal] = useState(false);
-  const [evidenceTitle, setEvidenceTitle] = useState('');
-  const [evidenceUrl, setEvidenceUrl] = useState('');
-  const [evidenceType, setEvidenceType] = useState<'github' | 'figma' | 'portfolio' | 'certification'>('github');
-  const [evidenceList, setEvidenceList] = useState<EvidenceItem[]>(CANDIDATE_EVIDENCE);
-
-  const handleAddEvidence = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!evidenceTitle || !evidenceUrl) return;
-
-    const newItem: EvidenceItem = {
-      id: `ev-${Date.now()}`,
-      title: evidenceTitle,
-      type: evidenceType,
-      url: evidenceUrl,
-      verifiedCompetency: 'Pending AI Verification',
-      verifiedScore: 'Analyzing...',
-      dateAdded: 'Just now',
-    };
-
-    setEvidenceList([newItem, ...evidenceList]);
-    setEvidenceTitle('');
-    setEvidenceUrl('');
-    setShowAddEvidenceModal(false);
-  };
+  const candidateApplications = getCandidateApplications();
+  const {
+    activeTab,
+    setActiveTab,
+    showAssessmentModal,
+    setShowAssessmentModal,
+    assessmentStep,
+    setAssessmentStep,
+    assessmentAnswers,
+    setAssessmentAnswers,
+    isAssessmentSubmitted,
+    setIsAssessmentSubmitted,
+    showAddEvidenceModal,
+    setShowAddEvidenceModal,
+    evidenceTitle,
+    setEvidenceTitle,
+    evidenceUrl,
+    setEvidenceUrl,
+    evidenceType,
+    setEvidenceType,
+    evidenceList,
+    handleAddEvidence,
+  } = useCandidateDashboard();
 
   return (
     <div className="min-h-screen bg-[#0B0F17] text-slate-100 flex flex-col font-sans">
@@ -259,7 +156,7 @@ export function CandidateDashboard() {
               return (
                 <button
                   key={tab.id}
-                  onClick={() => setActiveTab(tab.id as any)}
+                  onClick={() => setActiveTab(tab.id as DashboardTab)}
                   className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer ${
                     isActive
                       ? 'bg-cyan-500/10 border border-cyan-500/40 text-cyan-400'
@@ -355,7 +252,7 @@ export function CandidateDashboard() {
                 </div>
 
                 <div className="space-y-4">
-                  {CANDIDATE_APPLICATIONS.map((app) => (
+                  {candidateApplications.map((app) => (
                     <div
                       key={app.id}
                       className="bg-slate-900/80 border border-slate-800 rounded-xl p-4 space-y-4 hover:border-slate-700 transition-colors"
@@ -496,7 +393,7 @@ export function CandidateDashboard() {
               </div>
 
               <div className="space-y-4">
-                {CANDIDATE_APPLICATIONS.map((app) => (
+                {candidateApplications.map((app) => (
                   <div
                     key={app.id}
                     className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4"
@@ -935,7 +832,7 @@ export function CandidateDashboard() {
                 <label className="text-xs font-medium text-slate-300">Evidence Type</label>
                 <select
                   value={evidenceType}
-                  onChange={(e) => setEvidenceType(e.target.value as any)}
+                  onChange={(e) => setEvidenceType(e.target.value as EvidenceType)}
                   className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-cyan-500"
                 >
                   <option value="github">GitHub Repository</option>
