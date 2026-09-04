@@ -21,7 +21,7 @@ export interface CandidateJob {
 export interface CandidateEvidence {
   id: string;
   title: string;
-  type: 'github' | 'portfolio' | 'certification' | 'document' | 'other';
+  type: 'github' | 'figma' | 'portfolio' | 'certification' | 'document' | 'other';
   url: string;
   description: string;
 }
