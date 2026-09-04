@@ -8,11 +8,7 @@ import {
   Brain,
   FolderCheck,
   Search,
-  Settings,
   Sparkles,
-  CheckCircle2,
-  Clock,
-  ArrowRight,
   ExternalLink,
   Plus,
   Code,
@@ -22,14 +18,7 @@ import {
   ChevronRight,
   X,
   Play,
-  Check,
-  User,
-  MapPin,
-  Briefcase,
   AlertCircle,
-  Building2,
-  BarChart3,
-  ShieldCheck,
 } from 'lucide-react';
 import { CandidateDashboardSidebar } from './candidate-dashboard-sidebar';
 import { CandidateDashboardHeader } from './candidate-dashboard-header';

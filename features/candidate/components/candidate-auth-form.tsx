@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, Check, Eye, EyeOff, Upload, FileText, Globe, Code } from 'lucide-react';
+import { ArrowRight, Eye, EyeOff, Upload } from 'lucide-react';
 import { useState } from 'react';
 
 import { Button } from '@/components/ui/button';
