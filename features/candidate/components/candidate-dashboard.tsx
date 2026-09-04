@@ -2,7 +2,6 @@
 
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import {
   LayoutGrid,
   FileText,
@@ -10,8 +9,6 @@ import {
   FolderCheck,
   Search,
   Settings,
-  Bell,
-  LogOut,
   Sparkles,
   CheckCircle2,
   Clock,
@@ -34,7 +31,8 @@ import {
   BarChart3,
   ShieldCheck,
 } from 'lucide-react';
-import { CandidateDashboardNav } from './candidate-dashboard-nav';
+import { CandidateDashboardSidebar } from './candidate-dashboard-sidebar';
+import { CandidateDashboardHeader } from './candidate-dashboard-header';
 import { useCandidateDashboard, type EvidenceType } from '../hooks/use-candidate-dashboard';
 
 export function CandidateDashboard() {
@@ -74,87 +72,12 @@ export function CandidateDashboard() {
 
   return (
     <div className="min-h-screen bg-[#0B0F17] text-slate-100 flex flex-col font-sans">
-      {/* HEADER */}
-      <header className="sticky top-0 z-40 bg-[#0B0F17]/90 backdrop-blur-md border-b border-slate-800 px-4 sm:px-8 h-16 flex items-center justify-between">
-        <div className="flex items-center gap-6">
-          <Link href="/" className="flex items-center gap-3">
-            <div className="size-9 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 p-[1px] shadow-lg shadow-cyan-500/20">
-              <div className="w-full h-full bg-[#0B0F17] rounded-[11px] flex items-center justify-center font-bold text-cyan-400 text-xs">
-                BX
-              </div>
-            </div>
-            <div className="flex items-baseline gap-1.5">
-              <span className="text-lg font-bold text-white tracking-tight">Bexis</span>
-              <span className="text-xs px-2 py-0.5 rounded-full bg-cyan-950/80 border border-cyan-800/80 text-cyan-400 font-semibold">
-                Candidate
-              </span>
-            </div>
-          </Link>
-        </div>
-
-        {/* Header Right Actions */}
-        <div className="flex items-center gap-4">
-          <button className="relative p-2 text-slate-400 hover:text-white rounded-lg bg-slate-900 border border-slate-800 transition-colors">
-            <Bell className="size-4" />
-            <span className="absolute top-1.5 right-1.5 size-2 bg-cyan-400 rounded-full animate-ping" />
-            <span className="absolute top-1.5 right-1.5 size-2 bg-cyan-400 rounded-full" />
-          </button>
-
-          <div className="flex items-center gap-3 pl-2 border-l border-slate-800">
-            <div className="size-8 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 text-slate-950 font-bold text-xs flex items-center justify-center shadow-md">
-              AR
-            </div>
-            <div className="hidden sm:block">
-              <div className="text-xs font-bold text-white leading-none">Alex Rivera</div>
-              <div className="text-[11px] text-slate-400 mt-0.5">Senior Product Manager</div>
-            </div>
-          </div>
-
-          <Link
-            href="/"
-            className="p-2 text-slate-400 hover:text-red-400 rounded-lg hover:bg-slate-900 transition-colors"
-            title="Log Out"
-          >
-            <LogOut className="size-4" />
-          </Link>
-        </div>
-      </header>
+      <CandidateDashboardHeader />
 
       {/* MAIN CONTAINER */}
       <div className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* SIDEBAR NAVIGATION */}
-        <aside className="lg:col-span-3 space-y-6">
-          {/* User Profile Card */}
-          <div className="bg-[#0f172a] border border-slate-800 rounded-2xl p-5 space-y-4 shadow-xl">
-            <div className="flex items-center gap-3">
-              <div className="size-12 rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 text-slate-950 font-extrabold text-base flex items-center justify-center shadow-lg">
-                AR
-              </div>
-              <div>
-                <h3 className="text-base font-bold text-white">Alex Rivera</h3>
-                <p className="text-xs text-cyan-400 font-medium">Senior Product Manager</p>
-              </div>
-            </div>
-
-            <div className="space-y-2 pt-2 border-t border-slate-800/80">
-              <div className="flex justify-between text-xs">
-                <span className="text-slate-400">Profile Completeness</span>
-                <span className="text-cyan-400 font-semibold">88%</span>
-              </div>
-              <div className="h-2 rounded-full bg-slate-950 overflow-hidden">
-                <div className="h-full bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full" style={{ width: '88%' }} />
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2 pt-1 text-xs text-emerald-400 font-medium">
-              <span className="size-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>Actively Looking for Roles</span>
-            </div>
-          </div>
-
-          {/* Navigation Menu */}
-          <CandidateDashboardNav activeTab={activeTab} evidenceCount={evidenceList.length} onTabChange={setActiveTab} />
-        </aside>
+        <CandidateDashboardSidebar activeTab={activeTab} evidenceCount={evidenceList.length} onTabChange={setActiveTab} />
 
         {/* MAIN CONTENT AREA */}
         <main className="lg:col-span-9 space-y-8">
