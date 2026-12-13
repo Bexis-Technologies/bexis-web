@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import {
   LayoutGrid,
@@ -8,8 +8,6 @@ import {
   Brain,
   FolderCheck,
   Search,
-  Bell,
-  LogOut,
   Sparkles,
   ExternalLink,
   Plus,
@@ -22,258 +20,53 @@ import {
   Play,
   AlertCircle,
 } from 'lucide-react';
-
-interface Application {
-  id: string;
-  roleTitle: string;
-  company: string;
-  logo: string;
-  logoBg: string;
-  location: string;
-  appliedDate: string;
-  currentStage: 'CV Review' | 'AI Interview' | 'Evidence Review' | 'Human Decision';
-  stageNumber: number;
-  status: 'Under Review' | 'Scheduled' | 'Completed' | 'Shortlisted' | 'Offered';
-  nextAction?: string;
-  assessmentDeadline?: string;
-}
-
-interface EvidenceItem {
-  id: string;
-  title: string;
-  type: 'github' | 'figma' | 'portfolio' | 'certification';
-  url: string;
-  verifiedCompetency: string;
-  verifiedScore: string;
-  dateAdded: string;
-}
-
-const CANDIDATE_APPLICATIONS: Application[] = [
-  {
-    id: 'app-1',
-    roleTitle: 'Senior Product Manager',
-    company: 'TechNova',
-    logo: 'TN',
-    logoBg: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30',
-    location: 'London, UK (Remote)',
-    appliedDate: 'Aug 24, 2026',
-    currentStage: 'AI Interview',
-    stageNumber: 3,
-    status: 'Scheduled',
-    nextAction: 'Complete AI Behavioral Assessment',
-    assessmentDeadline: 'Aug 31, 2026',
-  },
-  {
-    id: 'app-2',
-    roleTitle: 'Backend Engineer',
-    company: 'CodeCore',
-    logo: 'CC',
-    logoBg: 'bg-blue-500/20 text-blue-400 border-blue-500/30',
-    location: 'Berlin, Germany',
-    appliedDate: 'Aug 20, 2026',
-    currentStage: 'Evidence Review',
-    stageNumber: 4,
-    status: 'Under Review',
-    nextAction: 'Hiring team evaluating GitHub evidence',
-  },
-  {
-    id: 'app-3',
-    roleTitle: 'UI/UX Designer',
-    company: 'PixelWorks',
-    logo: 'PW',
-    logoBg: 'bg-pink-500/20 text-pink-400 border-pink-500/30',
-    location: 'Amsterdam, Netherlands',
-    appliedDate: 'Aug 18, 2026',
-    currentStage: 'Human Decision',
-    stageNumber: 5,
-    status: 'Shortlisted',
-    nextAction: 'Final interview invite pending',
-  },
-];
-
-const CANDIDATE_EVIDENCE: EvidenceItem[] = [
-  {
-    id: 'ev-1',
-    title: 'E-commerce Microservices Architecture',
-    type: 'github',
-    url: 'github.com/alexrivera/ecommerce-microservices',
-    verifiedCompetency: 'Ownership & Systems Design',
-    verifiedScore: '92%',
-    dateAdded: 'Aug 15, 2026',
-  },
-  {
-    id: 'ev-2',
-    title: 'Design System & Component Library',
-    type: 'figma',
-    url: 'figma.com/@alexrivera/design-system-2026',
-    verifiedCompetency: 'Collaboration & Usability',
-    verifiedScore: '89%',
-    dateAdded: 'Aug 10, 2026',
-  },
-  {
-    id: 'ev-3',
-    title: 'AWS Certified Solutions Architect - Professional',
-    type: 'certification',
-    url: 'credly.com/org/aws/cert/109238',
-    verifiedCompetency: 'Cloud Architecture & Reliability',
-    verifiedScore: 'Verified',
-    dateAdded: 'Jul 28, 2026',
-  },
-];
+import { CandidateDashboardSidebar } from './candidate-dashboard-sidebar';
+import { CandidateDashboardHeader } from './candidate-dashboard-header';
+import { useCandidateDashboard, type EvidenceType } from '../hooks/use-candidate-dashboard';
 
 export function CandidateDashboard() {
-  const [activeTab, setActiveTab] = useState<'overview' | 'applications' | 'assessments' | 'evidence' | 'jobs'>('overview');
-  const [showAssessmentModal, setShowAssessmentModal] = useState(false);
-  const [assessmentStep, setAssessmentStep] = useState(1);
-  const [assessmentAnswers, setAssessmentAnswers] = useState<Record<number, string>>({});
-  const [isAssessmentSubmitted, setIsAssessmentSubmitted] = useState(false);
-  const [showAddEvidenceModal, setShowAddEvidenceModal] = useState(false);
-  const [evidenceTitle, setEvidenceTitle] = useState('');
-  const [evidenceUrl, setEvidenceUrl] = useState('');
-  const [evidenceType, setEvidenceType] = useState<'github' | 'figma' | 'portfolio' | 'certification'>('github');
-  const [evidenceList, setEvidenceList] = useState<EvidenceItem[]>(CANDIDATE_EVIDENCE);
+  const {
+    applications: candidateApplications,
+    isLoading,
+    error,
+    activeTab,
+    setActiveTab,
+    showAssessmentModal,
+    setShowAssessmentModal,
+    assessmentStep,
+    setAssessmentStep,
+    assessmentAnswers,
+    setAssessmentAnswers,
+    isAssessmentSubmitted,
+    setIsAssessmentSubmitted,
+    showAddEvidenceModal,
+    setShowAddEvidenceModal,
+    evidenceTitle,
+    setEvidenceTitle,
+    evidenceUrl,
+    setEvidenceUrl,
+    evidenceType,
+    setEvidenceType,
+    evidenceList,
+    handleAddEvidence,
+  } = useCandidateDashboard();
 
-  const handleAddEvidence = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!evidenceTitle || !evidenceUrl) return;
+  if (isLoading) {
+    return <div className="grid min-h-screen place-items-center bg-[#0B0F17] text-sm text-slate-400">Loading your candidate workspace...</div>;
+  }
 
-    const newItem: EvidenceItem = {
-      id: `ev-${Date.now()}`,
-      title: evidenceTitle,
-      type: evidenceType,
-      url: evidenceUrl,
-      verifiedCompetency: 'Pending AI Verification',
-      verifiedScore: 'Analyzing...',
-      dateAdded: 'Just now',
-    };
-
-    setEvidenceList([newItem, ...evidenceList]);
-    setEvidenceTitle('');
-    setEvidenceUrl('');
-    setShowAddEvidenceModal(false);
-  };
+  if (error) {
+    return <div className="grid min-h-screen place-items-center bg-[#0B0F17] px-6 text-center text-sm text-red-300">{error}</div>;
+  }
 
   return (
     <div className="min-h-screen bg-[#0B0F17] text-slate-100 flex flex-col font-sans">
-      {/* HEADER */}
-      <header className="sticky top-0 z-40 bg-[#0B0F17]/90 backdrop-blur-md border-b border-slate-800 px-4 sm:px-8 h-16 flex items-center justify-between">
-        <div className="flex items-center gap-6">
-          <Link href="/" className="flex items-center gap-3">
-            <div className="size-9 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 p-[1px] shadow-lg shadow-cyan-500/20">
-              <div className="w-full h-full bg-[#0B0F17] rounded-[11px] flex items-center justify-center font-bold text-cyan-400 text-xs">
-                BX
-              </div>
-            </div>
-            <div className="flex items-baseline gap-1.5">
-              <span className="text-lg font-bold text-white tracking-tight">Bexis</span>
-              <span className="text-xs px-2 py-0.5 rounded-full bg-cyan-950/80 border border-cyan-800/80 text-cyan-400 font-semibold">
-                Candidate
-              </span>
-            </div>
-          </Link>
-        </div>
-
-        {/* Header Right Actions */}
-        <div className="flex items-center gap-4">
-          <button className="relative p-2 text-slate-400 hover:text-white rounded-lg bg-slate-900 border border-slate-800 transition-colors">
-            <Bell className="size-4" />
-            <span className="absolute top-1.5 right-1.5 size-2 bg-cyan-400 rounded-full animate-ping" />
-            <span className="absolute top-1.5 right-1.5 size-2 bg-cyan-400 rounded-full" />
-          </button>
-
-          <div className="flex items-center gap-3 pl-2 border-l border-slate-800">
-            <div className="size-8 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 text-slate-950 font-bold text-xs flex items-center justify-center shadow-md">
-              AR
-            </div>
-            <div className="hidden sm:block">
-              <div className="text-xs font-bold text-white leading-none">Alex Rivera</div>
-              <div className="text-[11px] text-slate-400 mt-0.5">Senior Product Manager</div>
-            </div>
-          </div>
-
-          <Link
-            href="/"
-            className="p-2 text-slate-400 hover:text-red-400 rounded-lg hover:bg-slate-900 transition-colors"
-            title="Log Out"
-          >
-            <LogOut className="size-4" />
-          </Link>
-        </div>
-      </header>
+      <CandidateDashboardHeader />
 
       {/* MAIN CONTAINER */}
       <div className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* SIDEBAR NAVIGATION */}
-        <aside className="lg:col-span-3 space-y-6">
-          {/* User Profile Card */}
-          <div className="bg-[#0f172a] border border-slate-800 rounded-2xl p-5 space-y-4 shadow-xl">
-            <div className="flex items-center gap-3">
-              <div className="size-12 rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 text-slate-950 font-extrabold text-base flex items-center justify-center shadow-lg">
-                AR
-              </div>
-              <div>
-                <h3 className="text-base font-bold text-white">Alex Rivera</h3>
-                <p className="text-xs text-cyan-400 font-medium">Senior Product Manager</p>
-              </div>
-            </div>
-
-            <div className="space-y-2 pt-2 border-t border-slate-800/80">
-              <div className="flex justify-between text-xs">
-                <span className="text-slate-400">Profile Completeness</span>
-                <span className="text-cyan-400 font-semibold">88%</span>
-              </div>
-              <div className="h-2 rounded-full bg-slate-950 overflow-hidden">
-                <div className="h-full bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full" style={{ width: '88%' }} />
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2 pt-1 text-xs text-emerald-400 font-medium">
-              <span className="size-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>Actively Looking for Roles</span>
-            </div>
-          </div>
-
-          {/* Navigation Menu */}
-          <nav className="bg-[#0f172a] border border-slate-800 rounded-2xl p-3 space-y-1 shadow-xl">
-            {([
-              { id: 'overview' as const, label: 'Overview', icon: LayoutGrid, badge: null },
-              { id: 'applications' as const, label: 'My Applications', icon: FileText, badge: '3' },
-              { id: 'assessments' as const, label: 'AI Assessments', icon: Brain, badge: '1' },
-              { id: 'evidence' as const, label: 'Evidence & Portfolio', icon: FolderCheck, badge: `${evidenceList.length}` },
-              { id: 'jobs' as const, label: 'Explore Roles', icon: Search, badge: '6' },
-            ] as const).map((tab) => {
-              const Icon = tab.icon;
-              const isActive = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer ${
-                    isActive
-                      ? 'bg-cyan-500/10 border border-cyan-500/40 text-cyan-400'
-                      : 'text-slate-400 hover:bg-slate-900 hover:text-slate-200'
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <Icon className="size-4" />
-                    <span>{tab.label}</span>
-                  </div>
-                  {tab.badge && (
-                    <span
-                      className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${
-                        isActive
-                          ? 'bg-cyan-500 text-slate-950'
-                          : 'bg-slate-800 text-slate-300'
-                      }`}
-                    >
-                      {tab.badge}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </nav>
-        </aside>
+        <CandidateDashboardSidebar activeTab={activeTab} evidenceCount={evidenceList.length} onTabChange={setActiveTab} />
 
         {/* MAIN CONTENT AREA */}
         <main className="lg:col-span-9 space-y-8">
@@ -343,7 +136,8 @@ export function CandidateDashboard() {
                 </div>
 
                 <div className="space-y-4">
-                  {CANDIDATE_APPLICATIONS.map((app) => (
+                  {candidateApplications.length === 0 ? <p className="rounded-xl border border-dashed border-slate-700 px-4 py-8 text-center text-sm text-slate-400">You have not applied for any roles yet.</p> : null}
+                  {candidateApplications.map((app) => (
                     <div
                       key={app.id}
                       className="bg-slate-900/80 border border-slate-800 rounded-xl p-4 space-y-4 hover:border-slate-700 transition-colors"
@@ -444,6 +238,7 @@ export function CandidateDashboard() {
                 </div>
 
                 <div className="grid md:grid-cols-3 gap-4">
+                  {evidenceList.length === 0 ? <p className="md:col-span-3 rounded-xl border border-dashed border-slate-700 px-4 py-8 text-center text-sm text-slate-400">No supporting evidence has been added yet.</p> : null}
                   {evidenceList.map((item) => (
                     <div
                       key={item.id}
@@ -484,7 +279,8 @@ export function CandidateDashboard() {
               </div>
 
               <div className="space-y-4">
-                {CANDIDATE_APPLICATIONS.map((app) => (
+                {candidateApplications.length === 0 ? <p className="rounded-xl border border-dashed border-slate-700 px-4 py-8 text-center text-sm text-slate-400">You have not applied for any roles yet.</p> : null}
+                {candidateApplications.map((app) => (
                   <div
                     key={app.id}
                     className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4"
@@ -923,7 +719,7 @@ export function CandidateDashboard() {
                 <label className="text-xs font-medium text-slate-300">Evidence Type</label>
                 <select
                   value={evidenceType}
-                  onChange={(e) => setEvidenceType(e.target.value as 'github' | 'figma' | 'portfolio' | 'certification')}
+                  onChange={(e) => setEvidenceType(e.target.value as EvidenceType)}
                   className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-cyan-500"
                 >
                   <option value="github">GitHub Repository</option>
