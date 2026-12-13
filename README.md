@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BEXIS Web
 
-## Getting Started
+The public-facing BEXIS website: marketing pages, product information and other public content.
 
-First, run the development server:
+Authentication and the authenticated product live in the Laravel repository (`bexis-api`) using Laravel + Inertia + React. This repository is a standalone Next.js marketing site and must not implement login, registration, dashboards, workspaces or recruitment application flows.
+
+## Requirements
+
+- Node.js `>=20.9` (see `engines` in `package.json`)
+- npm
+
+## Getting started
 
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+On PowerShell:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```powershell
+Copy-Item .env.example .env.local
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open [http://localhost:3000](http://localhost:3000).
 
-## Learn More
+Public CTAs link to the authenticated app. Set `NEXT_PUBLIC_APP_URL` to its base URL; it defaults to `http://localhost:8000`.
 
-To learn more about Next.js, take a look at the following resources:
+## Scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Script                 | Purpose                                  |
+| ---------------------- | ---------------------------------------- |
+| `npm run dev`          | Start the Next.js dev server             |
+| `npm run build`        | Production build                         |
+| `npm run start`        | Serve the production build               |
+| `npm run typecheck`    | TypeScript check without emitting output |
+| `npm run lint`         | ESLint                                   |
+| `npm run lint:fix`     | ESLint with auto-fix                     |
+| `npm run format`       | Prettier (write)                         |
+| `npm run format:check` | Prettier (check only)                    |
+| `npm run check`        | Typecheck + lint (use before pushing)    |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Structure
 
-## Deploy on Vercel
+```
+app/
+  (marketing)/          # Public site routes (URLs unchanged by the route group)
+  layout.tsx            # Root layout: fonts, theme provider, global toggle
+  error.tsx             # Route error boundary
+  global-error.tsx      # Last-resort error boundary
+  not-found.tsx         # 404
+  globals.css           # Tailwind entry and public theme tokens
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+components/
+  shared/               # Genuinely cross-feature components
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+features/
+  marketing/landing/    # Public landing page
+
+lib/
+  app-url.ts            # Authenticated-app URL and public CTA routes
+
+providers/              # React context providers
+```
+
+Route groups do not appear in URLs. `app/(marketing)/page.tsx` is the site root.
+
+## Environment
+
+| Variable               | Scope  | Purpose                                   |
+| ---------------------- | ------ | ----------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL` | Public | Canonical site URL used for metadata      |
+| `NEXT_PUBLIC_APP_URL`  | Public | Base URL of the authenticated Laravel app |
+
+Never put secrets in `NEXT_PUBLIC_*` variables. `.env.example` is committed; real env files are ignored.
+
+## Documentation
+
+- [`docs/architecture.md`](docs/architecture.md) - layers, routing, feature rules
+- [`docs/coding-standards.md`](docs/coding-standards.md) - TypeScript, React and styling conventions
+- [`AGENTS.md`](AGENTS.md) - rules for AI agents and contributors
