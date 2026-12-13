@@ -17,30 +17,30 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## Project Context
 
 - **Framework**: Next.js (App Router), TypeScript, Tailwind CSS.
-- **Backend**: Laravel. The frontend communicates **only via the API**. Never access databases or backend infrastructure directly.
+- **Scope**: Public marketing site only — landing, product/feature, pricing and public resources.
+- **Authenticated app**: Laravel + Inertia + React in the separate `bexis-api` repository. Authentication, onboarding, dashboards and workspaces do not belong here.
 
 ## Folder Rules
 
-| Folder             | Rule                                                                 |
-| ------------------ | -------------------------------------------------------------------- |
-| `app/`             | Routing and page composition only. Pages must be thin.               |
-| `components/`      | Genuinely reusable, feature-agnostic components only.                |
-| `features/<name>/` | All feature-specific code (components, hooks, types, service calls). |
-| `hooks/`           | Shared hooks used across multiple features.                          |
-| `providers/`       | React Context and application providers.                             |
-| `lib/api/`         | API client and fetch helpers.                                        |
-| `lib/auth/`        | Auth session/token helpers.                                          |
-| `lib/utils/`       | General utility functions.                                           |
-| `types/`           | Types shared across multiple features.                               |
+| Folder                | Rule                                                        |
+| --------------------- | ----------------------------------------------------------- |
+| `app/`                | Routing and page composition only. Pages must be thin.      |
+| `app/(marketing)/`    | Public site routes. New pages go here.                      |
+| `components/shared/`  | Genuinely reusable, feature-agnostic composites only.       |
+| `features/marketing/` | Public feature code (components, hooks, types).             |
+| `providers/`          | React Context and application providers.                    |
+| `lib/`                | Cross-feature utilities and configuration (e.g. `app-url`). |
 
-**Do not create additional top-level folders.** Do not add files or folders until they are needed.
+Create `hooks/`, `types/` or a feature sub-folder only when the first real file needs it. **Do not create additional top-level folders or `.gitkeep` scaffolding.**
 
 ## Architecture Rules
 
-1. Feature-specific code stays in `features/<name>/`. Extract to `components/` or `lib/` only when genuinely shared across features.
-2. Do not place business logic, API calls, or feature state in `app/`.
-3. Components must not call APIs directly — use `lib/api/` or the feature's service layer.
-4. Do not hardcode API URLs. Use environment variables.
+1. Feature-specific code stays in `features/marketing/<name>/`. Extract to `components/shared` or `lib/` only when genuinely shared.
+2. Do not place business logic or feature state in `app/`.
+3. Public CTAs that lead to login, sign up or onboarding must use `appRoutes` from `lib/app-url.ts`. Never hardcode the authenticated app's URL or copy its routes here.
+4. Do not add authentication, sessions, dashboards, employer/candidate workspaces, recruitment application flows, Inertia or API client code to this repository.
+5. Preserve the existing landing page design and behaviour. Do not redesign, rebuild or add pages unless explicitly instructed.
+6. Keep error and not-found pages free of feature imports.
 
 ## Code Conventions
 
@@ -58,15 +58,18 @@ npm run typecheck      # TypeScript type-check
 npm run lint           # ESLint
 npm run lint:fix       # ESLint with auto-fix
 npm run format         # Prettier (write)
-npm run format:check   # Prettier (check only — use in CI)
+npm run format:check   # Prettier (check only; see formatting backlog)
+npm run build          # Production build
+npm run check          # typecheck + lint
 ```
 
-Before committing: `npm run typecheck && npm run lint && npm run format:check`
+Before committing: `npm run check`. Run `npm run format` on files you change. Before deploying: `npm run build`.
 
 ## Do Not
 
 - Do not reinitialise the project.
 - Do not modify or replace the Git configuration.
-- Do not change the folder structure.
+- Do not restructure folders without updating `docs/architecture.md` and this file.
 - Do not modify `next.config.ts`, `tsconfig.json`, or `eslint.config.mjs` without a justified reason.
-- Do not implement Bexis features unless explicitly instructed.
+- Do not implement Bexis features or redesign existing UI unless explicitly instructed.
+- Do not add authenticated or dashboard routes to this repository.
