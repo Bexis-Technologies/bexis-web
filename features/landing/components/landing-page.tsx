@@ -6,7 +6,6 @@ import Image from 'next/image';
 import {
   Search,
   MapPin,
-  Sparkles,
   ArrowRight,
   Building2,
   Brain,
@@ -17,10 +16,11 @@ import {
   Briefcase,
   Clock,
   ChevronDown,
-  Check,
   Layers,
   X,
+  Lightbulb,
 } from 'lucide-react';
+import { FaInstagram, FaLinkedinIn, FaTiktok, FaXTwitter } from 'react-icons/fa6';
 
 interface Job {
   id: string;
@@ -45,7 +45,7 @@ const JOBS_DATA: Job[] = [
     title: 'Senior Product Manager',
     company: 'TechNova',
     logo: 'TN',
-    logoBg: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30',
+    logoBg: 'bg-[#2453dc] text-white border-[#2453dc]',
     isRemote: true,
     location: 'London, UK',
     type: 'Full-time',
@@ -53,7 +53,7 @@ const JOBS_DATA: Job[] = [
     industry: 'Technology',
     tags: ['Product Strategy', 'Agile', 'Roadmapping', 'Stakeholder Management'],
     extraTagsCount: 1,
-    postedAgo: '20d ago',
+    postedAgo: '126d ago',
     description:
       'Drive product vision and execution for high-impact initiatives. Collaborate closely with engineering and design teams to deliver exceptional user experiences.',
   },
@@ -62,7 +62,7 @@ const JOBS_DATA: Job[] = [
     title: 'Backend Engineer',
     company: 'CodeCore',
     logo: 'CC',
-    logoBg: 'bg-blue-500/20 text-blue-400 border-blue-500/30',
+    logoBg: 'bg-[#0697b5] text-white border-[#0697b5]',
     isRemote: true,
     location: 'Berlin, Germany',
     type: 'Full-time',
@@ -70,7 +70,7 @@ const JOBS_DATA: Job[] = [
     industry: 'Technology',
     tags: ['Python', 'Node.js', 'PostgreSQL', 'Kubernetes'],
     extraTagsCount: 1,
-    postedAgo: '18d ago',
+    postedAgo: '124d ago',
     description:
       'Design, build, and maintain scalable backend services and APIs. Work with distributed systems and microservices architecture.',
   },
@@ -79,7 +79,7 @@ const JOBS_DATA: Job[] = [
     title: 'Data Analyst',
     company: 'DataSight',
     logo: 'DS',
-    logoBg: 'bg-purple-500/20 text-purple-400 border-purple-500/30',
+    logoBg: 'bg-[#7739ed] text-white border-[#7739ed]',
     isRemote: false,
     location: 'New York, USA',
     type: 'Full-time',
@@ -87,7 +87,7 @@ const JOBS_DATA: Job[] = [
     industry: 'Data & Analytics',
     tags: ['SQL', 'Python', 'Tableau', 'Excel'],
     extraTagsCount: 1,
-    postedAgo: '19d ago',
+    postedAgo: '125d ago',
     description:
       'Turn complex data sets into actionable business insights. Build dashboards and present data-driven recommendations to leadership.',
   },
@@ -96,7 +96,7 @@ const JOBS_DATA: Job[] = [
     title: 'UI/UX Designer',
     company: 'PixelWorks',
     logo: 'PW',
-    logoBg: 'bg-pink-500/20 text-pink-400 border-pink-500/30',
+    logoBg: 'bg-[#e83f9c] text-white border-[#e83f9c]',
     isRemote: true,
     location: 'Amsterdam, Netherlands',
     type: 'Contract',
@@ -104,7 +104,7 @@ const JOBS_DATA: Job[] = [
     industry: 'Design',
     tags: ['Figma', 'User Research', 'Prototyping', 'Design Systems'],
     extraTagsCount: 1,
-    postedAgo: '22d ago',
+    postedAgo: '128d ago',
     description:
       'Create intuitive, engaging user interfaces and experiences for web and mobile platforms. Conduct user research and maintain design systems.',
   },
@@ -113,7 +113,7 @@ const JOBS_DATA: Job[] = [
     title: 'Software Engineer',
     company: 'TechNova',
     logo: 'TN',
-    logoBg: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30',
+    logoBg: 'bg-[#2453dc] text-white border-[#2453dc]',
     isRemote: true,
     location: 'Remote',
     type: 'Full-time',
@@ -121,7 +121,7 @@ const JOBS_DATA: Job[] = [
     industry: 'Technology',
     tags: ['TypeScript', 'React', 'Node.js', 'Git'],
     extraTagsCount: 1,
-    postedAgo: '17d ago',
+    postedAgo: '123d ago',
     description:
       'Develop modern frontend and full-stack web applications. Learn and grow within a supportive, fast-paced engineering team.',
   },
@@ -130,7 +130,7 @@ const JOBS_DATA: Job[] = [
     title: 'Head of Data Science',
     company: 'DataSight',
     logo: 'DS',
-    logoBg: 'bg-purple-500/20 text-purple-400 border-purple-500/30',
+    logoBg: 'bg-[#7739ed] text-white border-[#7739ed]',
     isRemote: false,
     location: 'New York, USA',
     type: 'Full-time',
@@ -138,7 +138,7 @@ const JOBS_DATA: Job[] = [
     industry: 'Data & Analytics',
     tags: ['Machine Learning', 'Python', 'Team Leadership', 'MLOps'],
     extraTagsCount: 1,
-    postedAgo: '23d ago',
+    postedAgo: '129d ago',
     description:
       'Lead the data science organization in building state-of-the-art machine learning models and predictive analytics infrastructure.',
   },
@@ -205,7 +205,10 @@ export function LandingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f4f7fb] text-slate-900 font-sans selection:bg-cyan-500/30 selection:text-cyan-900 dark:bg-[#0B0F17] dark:text-slate-100">
+    <div
+      id="landing-page"
+      className="min-h-screen bg-[#f7f9fc] text-slate-900 font-sans selection:bg-cyan-500/30 selection:text-cyan-900 dark:bg-[#0B0F17] dark:text-slate-100"
+    >
       {/* Background Subtle Gradient Blobs */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
         <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-cyan-600/10 rounded-full blur-[140px]" />
@@ -215,30 +218,27 @@ export function LandingPage() {
 
       {/* HEADER NAVBAR */}
       <header className="sticky top-0 z-50 backdrop-blur-md border-b border-slate-200/80 bg-[#f8fafc]/80 dark:bg-[#0B0F17]/80 dark:border-slate-800/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="relative size-10 flex items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 p-[1px] shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
-              <div className="w-full h-full bg-white dark:bg-[#0B0F17] rounded-[11px] flex items-center justify-center">
+        <div className="relative max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+          <Link href="/" className="flex items-center gap-2 group">
+            <div className="relative size-8 flex items-center justify-center group-hover:scale-105 transition-transform">
+              <div className="w-full h-full flex items-center justify-center">
                 <Image
                   src="/BEXIS LOGO.PNG"
                   alt="BEXIS"
-                  width={22}
-                  height={22}
-                  className="rounded-md"
+                  width={30}
+                  height={30}
+                  className="object-contain"
                 />
               </div>
             </div>
             <div>
-              <div className="text-xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-1">
+              <div className="text-base font-normal tracking-tight text-slate-900 dark:text-white flex items-center gap-1">
                 Bexis
-                <span className="text-cyan-500 dark:text-cyan-400 font-normal text-sm sm:inline hidden">
-                  — Beyond the résumé.
-                </span>
               </div>
             </div>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-300">
+          <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300 md:flex">
             <button
               onClick={() => scrollToSection('jobs')}
               className="hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors cursor-pointer"
@@ -257,44 +257,44 @@ export function LandingPage() {
             >
               For Employers
             </button>
-            <button
-              onClick={() => scrollToSection('principles')}
-              className="hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors cursor-pointer"
-            >
-              Resources
-            </button>
           </nav>
 
           <div className="flex items-center gap-2.5">
             <Link
-              href="/candidate/login"
-              className="px-3 py-2 text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/60 rounded-xl transition-all"
+              href="/company/login"
+              className="px-2 py-1 text-sm font-medium text-[#472af8] transition-colors hover:text-[#321dae]"
             >
-              Login
+              Employer Login
+            </Link>
+            <Link
+              href="/candidate/login"
+              className="rounded-lg border border-violet-200 px-4 py-1.5 text-sm font-semibold text-[#472af8] transition-colors hover:bg-violet-50"
+            >
+              Log In
             </Link>
             <Link
               href="/candidate/signup"
-              className="px-4 py-2 text-sm font-bold text-slate-950 bg-cyan-400 hover:bg-cyan-300 rounded-xl shadow-lg shadow-cyan-500/20 transition-all hover:-translate-y-0.5"
+              className="rounded-lg bg-[#472af8] px-4 py-1.5 text-sm font-bold text-white shadow-sm shadow-violet-500/20 transition-colors hover:bg-[#321dae]"
             >
-              Sign up
+              Sign Up
             </Link>
           </div>
         </div>
       </header>
 
       {/* HERO SECTION */}
-      <section className="relative z-10 pt-12 pb-20 lg:pt-20 lg:pb-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+      <section className="relative z-10 pt-28 pb-32 max-w-[1232px] mx-auto px-4 sm:px-6 lg:px-0">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-12 items-center">
           {/* Left Column Text & CTAs */}
-          <div className="lg:col-span-6 space-y-8">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-100 border border-cyan-200 text-cyan-800 text-xs font-semibold tracking-wide shadow-sm dark:bg-cyan-950/60 dark:border-cyan-800/50 dark:text-cyan-400">
-              <Sparkles className="size-3.5 text-cyan-700 animate-pulse dark:text-cyan-400" />
+          <div className="lg:col-span-6 space-y-5 mt-3">
+            <div className="landing-badge inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-100 border border-cyan-200 text-cyan-800 text-xs font-semibold tracking-wide shadow-sm dark:bg-cyan-950/60 dark:border-cyan-800/50 dark:text-cyan-400">
+              <span className="size-2 rounded-full bg-[#472af8]" />
               <span>AI-Powered Behavioral Intelligence</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15] text-slate-900 dark:text-white">
+            <h1 className="text-4xl sm:text-5xl lg:text-[60px] font-extrabold tracking-normal leading-[1.25] text-slate-900 dark:text-white">
               See Beyond <br />
-              <span className="bg-gradient-to-r from-cyan-500 via-teal-500 to-blue-600 bg-clip-text text-transparent">
+              <span className="landing-heading-accent bg-gradient-to-r from-cyan-500 via-teal-500 to-blue-600 bg-clip-text text-transparent">
                 the Résumé.
               </span>
             </h1>
@@ -304,7 +304,7 @@ export function LandingPage() {
                 BEXIS helps organizations understand candidates through experience, evidence,
                 behavioral intelligence and role alignment.
               </p>
-              <p className="text-sm sm:text-base text-cyan-700 dark:text-cyan-200/90 font-medium">
+              <p className="text-sm leading-5 italic font-normal text-[#8b9bb3] dark:text-cyan-200/90">
                 AI provides insight. Evidence provides context. Humans make decisions.
               </p>
             </div>
@@ -312,14 +312,14 @@ export function LandingPage() {
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <button
                 onClick={() => scrollToSection('jobs')}
-                className="px-6 py-3.5 text-base font-semibold text-white bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 rounded-xl shadow-lg shadow-cyan-500/25 transition-all hover:-translate-y-0.5 cursor-pointer flex items-center gap-2"
+                className="landing-secondary-cta px-6 py-3.5 text-sm font-semibold text-white bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 rounded-xl shadow-lg shadow-cyan-500/25 transition-all hover:-translate-y-0.5 cursor-pointer flex items-center gap-2"
               >
                 <span>Explore Jobs</span>
                 <ArrowRight className="size-4" />
               </button>
               <Link
                 href="/company/onboarding"
-                className="px-6 py-3.5 text-base font-semibold text-slate-700 bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-50 dark:text-slate-200 dark:bg-slate-900/80 dark:border-slate-800 dark:hover:bg-slate-800 dark:hover:border-slate-700 rounded-xl transition-all hover:-translate-y-0.5"
+                className="landing-primary-cta px-6 py-3.5 text-sm font-semibold text-slate-700 bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-50 dark:text-slate-200 dark:bg-slate-900/80 dark:border-slate-800 dark:hover:bg-slate-800 dark:hover:border-slate-700 rounded-xl transition-all hover:-translate-y-0.5"
               >
                 Build Your Hiring Process
               </Link>
@@ -327,34 +327,22 @@ export function LandingPage() {
           </div>
 
           {/* Right Column: Hero Interactive Preview Card */}
-          <div className="lg:col-span-6">
-            <div className="relative rounded-2xl bg-[#fffdfd] border border-slate-200 p-5 sm:p-6 shadow-xl shadow-cyan-200/40 backdrop-blur-xl dark:bg-[#0f172a]/90 dark:border-slate-800 dark:shadow-cyan-950/50">
+          <div className="lg:col-span-6 mt-5 lg:translate-x-3">
+            <div className="landing-intelligence-card relative rounded-2xl bg-[#fffdfd] border border-slate-200 p-4 sm:p-5 shadow-xl shadow-cyan-200/40 backdrop-blur-xl dark:bg-[#0f172a]/90 dark:border-slate-800 dark:shadow-cyan-950/50">
               {/* Card Header & Tabs */}
-              <div className="flex items-center justify-between border-b border-slate-200 pb-4 mb-5 dark:border-slate-800">
-                <div className="flex items-center gap-2">
-                  <div className="size-3 rounded-full bg-emerald-500 animate-pulse" />
-                  <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider dark:text-slate-400">
-                    Candidate Intelligence
-                  </span>
-                </div>
-                <div className="flex bg-slate-100 p-1 rounded-lg border border-slate-200 text-xs dark:bg-slate-950 dark:border-slate-800">
-                  <button
-                    onClick={() => setActiveHeroTab('intelligence')}
-                    className={`px-3 py-1 rounded-md transition-all font-medium cursor-pointer ${
-                      activeHeroTab === 'intelligence'
-                        ? 'bg-cyan-500 text-white shadow-sm'
-                        : 'text-slate-400 hover:text-white'
-                    }`}
-                  >
-                    Candidate Intelligence
-                  </button>
+              <div className="flex items-center justify-between border-b border-slate-200 pb-3 mb-3 dark:border-slate-800">
+                <button
+                  onClick={() => setActiveHeroTab('intelligence')}
+                  aria-pressed={activeHeroTab === 'intelligence'}
+                  className="landing-intelligence-tab text-sm font-semibold text-[#472AF8] transition-colors cursor-pointer"
+                >
+                  Candidate Intelligence
+                </button>
+                <div className="flex items-center text-xs">
                   <button
                     onClick={() => setActiveHeroTab('ai')}
-                    className={`px-3 py-1 rounded-md transition-all font-medium cursor-pointer ${
-                      activeHeroTab === 'ai'
-                        ? 'bg-cyan-500 text-white shadow-sm'
-                        : 'text-slate-400 hover:text-white'
-                    }`}
+                    aria-pressed={activeHeroTab === 'ai'}
+                    className="rounded-full bg-[#eeeaff] px-3 py-1 font-medium text-[#6b55e8] transition-colors cursor-pointer"
                   >
                     AI Analysis
                   </button>
@@ -362,71 +350,57 @@ export function LandingPage() {
               </div>
 
               {/* Candidate Info Badge */}
-              <div className="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl p-4 mb-5 dark:bg-slate-900/70 dark:border-slate-800">
-                <div className="flex items-center gap-3">
-                  <div className="size-11 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-400 text-slate-950 font-bold text-lg flex items-center justify-center shadow-md">
-                    JD
+              <div className="landing-candidate-summary rounded-xl border border-slate-200 bg-slate-50 p-4 dark:bg-slate-900/70 dark:border-slate-800">
+                <div className="flex items-center justify-between mb-3">
+                  <div className="flex items-center gap-3">
+                    <div className="landing-candidate-avatar size-10 rounded-full bg-[#472af8] text-white font-bold text-sm flex items-center justify-center">
+                      JD
+                    </div>
+                    <div>
+                      <h4 className="text-sm font-bold text-slate-900 leading-tight dark:text-white">
+                        Jane Doe
+                      </h4>
+                      <p className="text-xs text-slate-500 mt-0.5 dark:text-slate-400">
+                        Senior Product Manager
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h4 className="text-base font-bold text-slate-900 leading-tight dark:text-white">
-                      Jane Doe
-                    </h4>
-                    <p className="text-xs text-slate-500 mt-0.5 dark:text-slate-400">
-                      Senior Product Manager
-                    </p>
-                  </div>
-                </div>
-                <div className="px-3 py-1 rounded-full bg-emerald-100 border border-emerald-200 text-emerald-700 text-xs font-semibold flex items-center gap-1.5 dark:bg-emerald-950/80 dark:border-emerald-800/80 dark:text-emerald-400">
-                  <span className="size-1.5 rounded-full bg-emerald-400" />
-                  <span>Strong Match</span>
-                </div>
-              </div>
-
-              {/* Competency Scores */}
-              <div className="space-y-3.5 mb-6">
-                <div>
-                  <div className="flex justify-between text-xs font-semibold mb-1.5">
-                    <span className="text-slate-300">Ownership</span>
-                    <span className="text-cyan-400">90%</span>
-                  </div>
-                  <div className="h-2 rounded-full bg-slate-950 overflow-hidden">
-                    <div
-                      className="h-full bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full transition-all duration-1000"
-                      style={{ width: '90%' }}
-                    />
+                  <div className="landing-match-pill px-2.5 py-1 rounded-full bg-emerald-100 border border-emerald-200 text-slate-900 text-xs font-medium flex items-center gap-1.5 dark:bg-emerald-950/80 dark:border-emerald-800/80">
+                    <span>Strong Match</span>
                   </div>
                 </div>
 
-                <div>
-                  <div className="flex justify-between text-xs font-semibold mb-1.5">
-                    <span className="text-slate-300">Collaboration</span>
-                    <span className="text-cyan-400">85%</span>
-                  </div>
-                  <div className="h-2 rounded-full bg-slate-950 overflow-hidden">
+                {/* Competency Scores */}
+                <div className="space-y-2">
+                  {[
+                    { label: 'Ownership', value: 90, className: 'landing-score-ownership' },
+                    { label: 'Collaboration', value: 85, className: 'landing-score-collaboration' },
+                    {
+                      label: 'Problem Solving',
+                      value: 88,
+                      className: 'landing-score-problem-solving',
+                    },
+                  ].map((score) => (
                     <div
-                      className="h-full bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full transition-all duration-1000"
-                      style={{ width: '85%' }}
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <div className="flex justify-between text-xs font-semibold mb-1.5">
-                    <span className="text-slate-300">Problem Solving</span>
-                    <span className="text-cyan-400">88%</span>
-                  </div>
-                  <div className="h-2 rounded-full bg-slate-950 overflow-hidden">
-                    <div
-                      className="h-full bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full transition-all duration-1000"
-                      style={{ width: '88%' }}
-                    />
-                  </div>
+                      key={score.label}
+                      className="grid grid-cols-[96px_minmax(0,1fr)_30px] items-center gap-3 text-xs"
+                    >
+                      <span>{score.label}</span>
+                      <div className="h-1.5 overflow-hidden rounded-full bg-slate-950">
+                        <div
+                          className={`h-full rounded-full ${score.className}`}
+                          style={{ width: `${score.value}%` }}
+                        />
+                      </div>
+                      <span className="text-right">{score.value}%</span>
+                    </div>
+                  ))}
                 </div>
               </div>
 
               {/* Process Tracker */}
-              <div className="grid grid-cols-5 gap-1.5 text-center mb-6 py-3 px-2 rounded-xl bg-slate-100 border border-slate-200 dark:bg-slate-950/60 dark:border-slate-800/80">
-                <div className="flex flex-col items-center">
+              <div className="landing-process-tracker grid grid-cols-5 gap-1.5 text-center mb-3 mt-4">
+                <div className="relative flex flex-col items-center after:absolute after:left-[calc(50%+15px)] after:top-3 after:w-[calc(100%-30px)] after:border-t after:border-dashed after:border-[#472af8]">
                   <div className="size-6 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-xs font-bold flex items-center justify-center mb-1">
                     ✓
                   </div>
@@ -434,19 +408,19 @@ export function LandingPage() {
                     Apply
                   </span>
                 </div>
-                <div className="flex flex-col items-center">
+                <div className="relative flex flex-col items-center after:absolute after:left-[calc(50%+15px)] after:top-3 after:w-[calc(100%-30px)] after:border-t after:border-dashed after:border-[#472af8]">
                   <div className="size-6 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-xs font-bold flex items-center justify-center mb-1">
                     ✓
                   </div>
                   <span className="text-[10px] font-medium text-slate-300">CV Review</span>
                 </div>
-                <div className="flex flex-col items-center">
+                <div className="relative flex flex-col items-center after:absolute after:left-[calc(50%+15px)] after:top-3 after:w-[calc(100%-30px)] after:border-t after:border-dashed after:border-[#472af8]">
                   <div className="size-6 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-xs font-bold flex items-center justify-center mb-1">
                     ✓
                   </div>
-                  <span className="text-[10px] font-medium text-slate-300">AI Interview</span>
+                  <span className="text-[10px] font-medium text-slate-300">BEXIS Interview</span>
                 </div>
-                <div className="flex flex-col items-center">
+                <div className="relative flex flex-col items-center after:absolute after:left-[calc(50%+15px)] after:top-3 after:w-[calc(100%-30px)] after:border-t after:border-dashed after:border-[#472af8]">
                   <div className="size-6 rounded-full bg-cyan-500/20 text-cyan-400 border border-cyan-500/40 text-xs font-bold flex items-center justify-center mb-1">
                     4
                   </div>
@@ -463,9 +437,10 @@ export function LandingPage() {
               </div>
 
               {/* AI Insight Box */}
-              <div className="rounded-xl bg-gradient-to-r from-amber-950/30 to-slate-900 border border-amber-500/30 p-3.5 text-xs">
+              <div className="landing-insight-box rounded-xl bg-gradient-to-r from-amber-950/30 to-slate-900 border border-amber-500/30 p-3 text-xs">
                 <div className="font-semibold text-amber-300 mb-1 flex items-center gap-1.5">
-                  <span>💡 AI Insight</span>
+                  <Lightbulb className="size-3.5" />
+                  <span>AI Insight</span>
                 </div>
                 <p className="text-slate-300 leading-relaxed">
                   Strong evidence of ownership and problem-solving. Leadership experience requires
@@ -482,13 +457,7 @@ export function LandingPage() {
         id="principles"
         className="relative z-10 border-y border-slate-800/80 bg-slate-900/60 py-14 backdrop-blur-sm"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto mb-10 max-w-2xl space-y-2 text-center">
-            <div className="text-xs font-bold uppercase tracking-widest text-cyan-400">
-              Core Principles
-            </div>
-            <h2 className="text-3xl font-bold text-white">Built on trust and substance.</h2>
-          </div>
+        <div className="max-w-[1296px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {[
               {
@@ -526,13 +495,15 @@ export function LandingPage() {
               return (
                 <div
                   key={principle.title}
-                  className="space-y-3 rounded-2xl border border-slate-800 bg-[#0f172a]/60 p-5 transition-all hover:-translate-y-1 hover:border-slate-700"
+                  className="space-y-3 rounded-2xl border border-slate-800 bg-[#0f172a]/60 p-2 transition-all hover:-translate-y-1 hover:border-slate-700"
                 >
-                  <div className="flex size-10 items-center justify-center rounded-xl border border-slate-800 bg-slate-900">
-                    <Icon className={`size-5 ${principle.color}`} />
+                  <div className="flex size-[60px] items-center justify-center rounded-full border border-slate-800 bg-slate-900">
+                    <Icon className={`size-6 ${principle.color}`} />
                   </div>
-                  <h3 className="text-base font-bold text-white">{principle.title}</h3>
-                  <p className="text-xs leading-relaxed text-slate-400">{principle.desc}</p>
+                  <h3 className="text-base font-extrabold leading-6 text-white">
+                    {principle.title}
+                  </h3>
+                  <p className="text-sm leading-5 text-slate-400">{principle.desc}</p>
                 </div>
               );
             })}
@@ -541,209 +512,223 @@ export function LandingPage() {
       </section>
 
       {/* OPEN OPPORTUNITIES (FIND JOBS) SECTION */}
-      <section id="jobs" className="relative z-10 py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight dark:text-white">
-            Open Opportunities
-          </h2>
-          <p className="text-slate-600 text-base sm:text-lg dark:text-slate-400">
-            Find roles that match your experience and career goals.
-          </p>
-        </div>
+      <section id="jobs" className="relative z-10 bg-white py-16">
+        <div className="mx-auto max-w-[1296px] px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
+            <h2 className="text-3xl font-bold text-slate-900 tracking-normal dark:text-white">
+              Open Opportunities
+            </h2>
+            <p className="text-slate-600 text-base sm:text-lg dark:text-slate-400">
+              Find roles that match your experience and career goals.
+            </p>
+          </div>
 
-        {/* Search & Filter Bar */}
-        <div className="bg-[#fffdfd] border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-lg mb-8 space-y-4 dark:bg-[#0f172a] dark:border-slate-800">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            {/* Search Input */}
-            <div className="relative">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-slate-400" />
-              <input
-                type="text"
-                placeholder="Job title, keyword, or skill..."
-                value={searchKeyword}
-                onChange={(e) => setSearchKeyword(e.target.value)}
-                className="w-full bg-white border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none focus:border-cyan-500/60 transition-all dark:bg-slate-950 dark:border-slate-800 dark:text-slate-100"
-              />
-            </div>
+          {/* Search & Filter Bar */}
+          <div className="bg-[#fffdfd] border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-lg mb-8 space-y-4 dark:bg-[#0f172a] dark:border-slate-800">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {/* Search Input */}
+              <div className="relative">
+                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-slate-400" />
+                <input
+                  type="text"
+                  placeholder="Job title, keyword, or skill..."
+                  value={searchKeyword}
+                  onChange={(e) => setSearchKeyword(e.target.value)}
+                  className="w-full bg-white border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none focus:border-cyan-500/60 transition-all dark:bg-slate-950 dark:border-slate-800 dark:text-slate-100"
+                />
+              </div>
 
-            {/* Location Input */}
-            <div className="relative">
-              <MapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-slate-400" />
-              <input
-                type="text"
-                placeholder="Location"
-                value={searchLocation}
-                onChange={(e) => setSearchLocation(e.target.value)}
-                className="w-full bg-white border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none focus:border-cyan-500/60 transition-all dark:bg-slate-950 dark:border-slate-800 dark:text-slate-100"
-              />
-            </div>
+              {/* Location Input */}
+              <div className="relative">
+                <MapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-slate-400" />
+                <input
+                  type="text"
+                  placeholder="Location"
+                  value={searchLocation}
+                  onChange={(e) => setSearchLocation(e.target.value)}
+                  className="w-full bg-white border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none focus:border-cyan-500/60 transition-all dark:bg-slate-950 dark:border-slate-800 dark:text-slate-100"
+                />
+              </div>
 
-            {/* Level Select */}
-            <div className="relative">
-              <select
-                value={selectedLevel}
-                onChange={(e) => setSelectedLevel(e.target.value)}
-                className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 appearance-none focus:outline-none focus:border-cyan-500/60 transition-all cursor-pointer dark:bg-slate-950 dark:border-slate-800 dark:text-slate-100"
-              >
-                <option value="All Levels">All Levels</option>
-                <option value="Internship">Internship</option>
-                <option value="Entry Level">Entry Level</option>
-                <option value="Junior">Junior</option>
-                <option value="Mid-Level">Mid-Level</option>
-                <option value="Senior">Senior</option>
-                <option value="Lead / Manager">Lead / Manager</option>
-              </select>
-              <ChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 size-4 text-slate-400 pointer-events-none" />
-            </div>
-
-            {/* Type Select & Search Button */}
-            <div className="flex gap-2">
-              <div className="relative flex-1">
+              {/* Level Select */}
+              <div className="relative">
                 <select
-                  value={selectedType}
-                  onChange={(e) => setSelectedType(e.target.value)}
+                  value={selectedLevel}
+                  onChange={(e) => setSelectedLevel(e.target.value)}
                   className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 appearance-none focus:outline-none focus:border-cyan-500/60 transition-all cursor-pointer dark:bg-slate-950 dark:border-slate-800 dark:text-slate-100"
                 >
-                  <option value="All Types">All Types</option>
-                  <option value="Full-time">Full-time</option>
-                  <option value="Part-time">Part-time</option>
-                  <option value="Contract">Contract</option>
+                  <option value="All Levels">All Levels</option>
                   <option value="Internship">Internship</option>
-                  <option value="Remote">Remote</option>
+                  <option value="Entry Level">Entry Level</option>
+                  <option value="Junior">Junior</option>
+                  <option value="Mid-Level">Mid-Level</option>
+                  <option value="Senior">Senior</option>
+                  <option value="Lead / Manager">Lead / Manager</option>
                 </select>
                 <ChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 size-4 text-slate-400 pointer-events-none" />
               </div>
-              <button
-                onClick={() => {}}
-                className="px-5 py-2.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold rounded-xl text-sm transition-all cursor-pointer shrink-0"
-              >
-                Search
-              </button>
-            </div>
-          </div>
-        </div>
 
-        {/* Header Summary & Category Tabs */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-          <p className="text-sm font-semibold text-slate-400">
-            {filteredJobs.length} {filteredJobs.length === 1 ? 'opportunity' : 'opportunities'}{' '}
-            found
-          </p>
-
-          <div className="flex flex-wrap gap-2">
-            {INDUSTRIES.map((ind) => (
-              <button
-                key={ind}
-                onClick={() => setSelectedIndustry(ind)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                  selectedIndustry === ind
-                    ? 'bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/20'
-                    : 'bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-700 hover:text-white'
-                }`}
-              >
-                {ind}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Job Cards Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredJobs.map((job) => (
-            <div
-              key={job.id}
-              onClick={() => setSelectedJob(job)}
-              className="bg-[#0f172a]/80 hover:bg-[#131b2e] border border-slate-800 hover:border-cyan-500/40 rounded-2xl p-5 transition-all duration-300 hover:shadow-xl hover:shadow-cyan-950/30 flex flex-col justify-between group cursor-pointer"
-            >
-              <div>
-                <div className="flex items-start justify-between gap-3 mb-4">
-                  <div className="flex items-center gap-3">
-                    <div
-                      className={`size-11 rounded-xl ${job.logoBg} border font-bold text-sm flex items-center justify-center shrink-0 shadow-sm`}
-                    >
-                      {job.logo}
-                    </div>
-                    <div>
-                      <h3 className="text-base font-bold text-white group-hover:text-cyan-400 transition-colors">
-                        {job.title}
-                      </h3>
-                      <p className="text-xs text-slate-400 font-medium">{job.company}</p>
-                    </div>
-                  </div>
-                  {job.isRemote && (
-                    <span className="px-2.5 py-1 rounded-md bg-cyan-950/80 border border-cyan-800/80 text-cyan-400 text-[11px] font-semibold">
-                      Remote
-                    </span>
-                  )}
+              {/* Type Select & Search Button */}
+              <div className="flex gap-2">
+                <div className="relative flex-1">
+                  <select
+                    value={selectedType}
+                    onChange={(e) => setSelectedType(e.target.value)}
+                    className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 appearance-none focus:outline-none focus:border-cyan-500/60 transition-all cursor-pointer dark:bg-slate-950 dark:border-slate-800 dark:text-slate-100"
+                  >
+                    <option value="All Types">All Types</option>
+                    <option value="Full-time">Full-time</option>
+                    <option value="Part-time">Part-time</option>
+                    <option value="Contract">Contract</option>
+                    <option value="Internship">Internship</option>
+                    <option value="Remote">Remote</option>
+                  </select>
+                  <ChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 size-4 text-slate-400 pointer-events-none" />
                 </div>
-
-                <div className="flex items-center gap-2 text-xs text-slate-400 mb-4 flex-wrap">
-                  <span className="flex items-center gap-1">
-                    <MapPin className="size-3 text-slate-500" />
-                    {job.location}
-                  </span>
-                  <span>·</span>
-                  <span>{job.type}</span>
-                  <span>·</span>
-                  <span className="text-slate-300 font-medium">{job.level}</span>
-                </div>
-
-                <div className="flex flex-wrap gap-1.5 mb-6">
-                  {job.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 text-[11px] font-medium"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                  {job.extraTagsCount > 0 && (
-                    <span className="px-2 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 text-[11px] font-medium">
-                      +{job.extraTagsCount}
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              <div className="flex items-center justify-between pt-4 border-t border-slate-800/80 text-xs">
-                <span className="text-slate-500 font-medium flex items-center gap-1">
-                  <Clock className="size-3" />
-                  {job.postedAgo}
-                </span>
                 <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setSelectedJob(job);
-                  }}
-                  className="font-semibold text-cyan-400 group-hover:text-cyan-300 flex items-center gap-1 transition-colors cursor-pointer"
+                  onClick={() => {}}
+                  className="px-5 py-2.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold rounded-xl text-sm transition-all cursor-pointer shrink-0"
                 >
-                  <span>View Job</span>
-                  <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+                  Search
                 </button>
               </div>
             </div>
-          ))}
-        </div>
+          </div>
 
-        {filteredJobs.length === 0 && (
-          <div className="text-center py-16 bg-slate-900/40 border border-slate-800 rounded-2xl">
-            <p className="text-slate-400 text-base">
-              No opportunities found matching your criteria.
+          {/* Header Summary & Category Tabs */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+            <p className="text-sm font-semibold text-slate-400">
+              {filteredJobs.length} {filteredJobs.length === 1 ? 'opportunity' : 'opportunities'}{' '}
+              found
             </p>
+
+            <div className="flex flex-wrap gap-2">
+              {INDUSTRIES.map((ind) => (
+                <button
+                  key={ind}
+                  onClick={() => setSelectedIndustry(ind)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                    selectedIndustry === ind && ind !== 'All Industries'
+                      ? 'bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/20'
+                      : 'bg-white border border-slate-200 text-slate-600 hover:border-violet-300 hover:text-violet-700'
+                  }`}
+                >
+                  {ind}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Job Cards Grid */}
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {filteredJobs.map((job) => (
+              <div
+                key={job.id}
+                onClick={() => setSelectedJob(job)}
+                className="bg-[#0f172a]/80 hover:bg-[#131b2e] border border-slate-800 hover:border-cyan-500/40 rounded-2xl p-5 transition-all duration-300 hover:shadow-xl hover:shadow-cyan-950/30 flex flex-col justify-between group cursor-pointer"
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-3 mb-4">
+                    <div className="flex items-center gap-3">
+                      <div
+                        className={`job-logo size-11 rounded-xl ${job.logoBg} border font-bold text-sm flex items-center justify-center shrink-0 shadow-sm`}
+                      >
+                        {job.logo}
+                      </div>
+                      <div>
+                        <h3 className="text-base font-semibold text-white group-hover:text-cyan-400 transition-colors">
+                          {job.title}
+                        </h3>
+                        <p className="text-xs text-slate-400 font-medium">{job.company}</p>
+                      </div>
+                    </div>
+                    {job.isRemote && (
+                      <span className="px-2.5 py-1 rounded-md bg-cyan-950/80 border border-cyan-800/80 text-cyan-400 text-[11px] font-semibold">
+                        Remote
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-2 text-xs text-slate-400 mb-4 flex-wrap">
+                    <span className="flex items-center gap-1">
+                      <MapPin className="size-3 text-slate-500" />
+                      {job.location}
+                    </span>
+                    <span>·</span>
+                    <span className="job-type-badge">{job.type}</span>
+                    <span>·</span>
+                    <span className="job-level-badge">{job.level}</span>
+                  </div>
+
+                  <div className="flex flex-wrap gap-1.5 mb-6">
+                    {job.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 text-[11px] font-medium"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                    {job.extraTagsCount > 0 && (
+                      <span className="px-2 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 text-[11px] font-medium">
+                        +{job.extraTagsCount}
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between pt-4 border-t border-slate-800/80 text-xs">
+                  <span className="text-slate-500 font-medium flex items-center gap-1">
+                    <Clock className="size-3" />
+                    {job.postedAgo}
+                  </span>
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setSelectedJob(job);
+                    }}
+                    className="font-semibold text-cyan-400 group-hover:text-cyan-300 flex items-center gap-1 transition-colors cursor-pointer"
+                    data-job-action
+                  >
+                    <span>View Job</span>
+                    <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8 flex justify-center">
             <button
-              onClick={() => {
-                setSearchKeyword('');
-                setSearchLocation('');
-                setSelectedLevel('All Levels');
-                setSelectedType('All Types');
-                setSelectedIndustry('All Industries');
-              }}
-              className="mt-4 px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold rounded-xl transition-all cursor-pointer"
+              type="button"
+              onClick={() => scrollToSection('jobs')}
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-violet-700 shadow-sm transition-all hover:border-violet-300 hover:bg-violet-50"
             >
-              Reset Filters
+              See More Opportunities
+              <ArrowRight className="size-4" />
             </button>
           </div>
-        )}
+
+          {filteredJobs.length === 0 && (
+            <div className="text-center py-16 bg-slate-900/40 border border-slate-800 rounded-2xl">
+              <p className="text-slate-400 text-base">
+                No opportunities found matching your criteria.
+              </p>
+              <button
+                onClick={() => {
+                  setSearchKeyword('');
+                  setSearchLocation('');
+                  setSelectedLevel('All Levels');
+                  setSelectedType('All Types');
+                  setSelectedIndustry('All Industries');
+                }}
+                className="mt-4 px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold rounded-xl transition-all cursor-pointer"
+              >
+                Reset Filters
+              </button>
+            </div>
+          )}
+        </div>
       </section>
 
       {/* HOW IT WORKS SECTION */}
@@ -751,71 +736,82 @@ export function LandingPage() {
         id="how-it-works"
         className="relative z-10 py-20 bg-slate-950/80 border-t border-slate-800/80"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1296px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-            <div className="text-xs font-bold uppercase tracking-widest text-cyan-400">
+            <div className="landing-how-eyebrow text-xs font-bold uppercase tracking-widest text-cyan-400">
               How It Works
             </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            <h2 className="text-3xl font-bold text-white tracking-normal leading-9">
               A better hiring process. For everyone.
             </h2>
             <p className="text-slate-400 text-base sm:text-lg leading-relaxed">
-              BEXIS structures the hiring process around evidence — not gut feel — giving candidates
-              a fair shot and giving employers the context to make better decisions.
+              BEXIS structures the hiring process around evidence rather than gut feel, giving
+              candidates a fair shot and employers more context for their decisions.
             </p>
           </div>
 
           <div className="grid lg:grid-cols-2 gap-8">
             {/* For Candidates */}
-            <div className="bg-[#0f172a] border border-slate-800 rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-8 relative overflow-hidden">
+            <div className="landing-how-card bg-[#0f172a] border border-slate-800 rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-8 relative overflow-hidden">
               <div className="absolute top-0 right-0 w-32 h-32 bg-cyan-500/5 rounded-full blur-2xl pointer-events-none" />
 
               <div className="space-y-6">
-                <div>
+                <div className="landing-how-card-header">
                   <span className="text-xs font-bold text-cyan-400 uppercase tracking-wider">
                     For Candidates
                   </span>
                   <h3 className="text-2xl font-bold text-white mt-1">Stand out on substance.</h3>
                 </div>
 
-                <div className="space-y-5">
+                <div className="landing-how-steps space-y-5">
                   {[
                     {
                       num: '1',
+                      icon: FileText,
                       title: 'Apply & upload your CV',
                       desc: 'BEXIS reads your CV and extracts your experience, skills, projects, and achievements automatically.',
                     },
                     {
                       num: '2',
+                      icon: Search,
                       title: 'Add supporting evidence',
                       desc: 'Link your GitHub, portfolio, or certifications to back up the claims in your CV. Evidence is optional but strengthens your application.',
                     },
                     {
                       num: '3',
-                      title: 'Complete the AI behavioral interview',
-                      desc: '48 hours after applying, you receive a behavioral assessment tailored to the specific role. No trick questions — just your real experience.',
+                      icon: Brain,
+                      title: 'Complete the BEXIS behavioral interview',
+                      desc: '48 hours after applying, you receive a behavioral assessment tailored to the specific role. The questions ask about your real experience.',
                     },
                     {
                       num: '4',
+                      icon: BarChart2,
                       title: 'Your profile is structured for review',
                       desc: 'BEXIS organises your evidence and assessment responses into a clear profile for the hiring team.',
                     },
                     {
                       num: '5',
+                      icon: UserCheck,
                       title: 'Humans make the decision',
                       desc: 'A real person reviews your profile and makes the hiring call. BEXIS provides evidence — not verdicts.',
                     },
-                  ].map((step) => (
-                    <div key={step.num} className="flex items-start gap-4">
-                      <div className="size-7 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
-                        {step.num}
+                  ].map((step) => {
+                    const StepIcon = step.icon;
+                    return (
+                      <div key={step.num} className="flex items-start gap-4">
+                        <div className="size-7 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                          {step.num}
+                        </div>
+                        <div>
+                          <h4 className="flex items-center gap-2 text-sm font-semibold text-white">
+                            <StepIcon className="landing-step-icon size-3.5" />
+                            {step.title}
+                          </h4>
+                          <p className="text-xs text-slate-400 mt-1 leading-relaxed">{step.desc}</p>
+                        </div>
                       </div>
-                      <div>
-                        <h4 className="text-sm font-semibold text-white">{step.title}</h4>
-                        <p className="text-xs text-slate-400 mt-1 leading-relaxed">{step.desc}</p>
-                      </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
 
@@ -830,12 +826,12 @@ export function LandingPage() {
             {/* For Employers */}
             <div
               id="employers"
-              className="bg-[#0f172a] border border-slate-800 rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-8 relative overflow-hidden"
+              className="landing-how-card landing-how-employer bg-[#0f172a] border border-slate-800 rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-8 relative overflow-hidden"
             >
               <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/5 rounded-full blur-2xl pointer-events-none" />
 
               <div className="space-y-6">
-                <div>
+                <div className="landing-how-card-header">
                   <span className="text-xs font-bold text-blue-400 uppercase tracking-wider">
                     For Employers
                   </span>
@@ -844,44 +840,55 @@ export function LandingPage() {
                   </h3>
                 </div>
 
-                <div className="space-y-5">
+                <div className="landing-how-steps space-y-5">
                   {[
                     {
                       num: '1',
+                      icon: Building2,
                       title: 'Set up your company profile',
                       desc: 'Add your mission, values, and hiring philosophy. BEXIS uses this context to personalise every assessment.',
                     },
                     {
                       num: '2',
+                      icon: Briefcase,
                       title: 'Create a job with competencies',
                       desc: 'Define the role, responsibilities, and behavioral competencies that matter. BEXIS generates tailored assessment questions automatically.',
                     },
                     {
                       num: '3',
+                      icon: Brain,
                       title: 'AI scheduling runs automatically',
                       desc: 'When a candidate applies, BEXIS schedules their behavioral interview 48 hours later. No manual coordination required.',
                     },
                     {
                       num: '4',
+                      icon: BarChart2,
                       title: 'Review the Candidate Intelligence Profile',
                       desc: 'Each candidate gets a structured profile: CV analysis, evidence review, behavioral signals, role alignment, and explainable AI insights.',
                     },
                     {
                       num: '5',
+                      icon: UserCheck,
                       title: 'Make the decision',
-                      desc: 'Shortlist, hold, or reject — with clear reasoning on record. BEXIS supports the decision; your team owns it.',
+                      desc: 'Shortlist, hold, or reject an application and record your reasoning. BEXIS supports the decision; your team owns it.',
                     },
-                  ].map((step) => (
-                    <div key={step.num} className="flex items-start gap-4">
-                      <div className="size-7 rounded-lg bg-blue-500/10 border border-blue-500/30 text-blue-400 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
-                        {step.num}
+                  ].map((step) => {
+                    const StepIcon = step.icon;
+                    return (
+                      <div key={step.num} className="flex items-start gap-4">
+                        <div className="size-7 rounded-lg bg-blue-500/10 border border-blue-500/30 text-blue-400 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                          {step.num}
+                        </div>
+                        <div>
+                          <h4 className="flex items-center gap-2 text-sm font-semibold text-white">
+                            <StepIcon className="landing-step-icon size-3.5" />
+                            {step.title}
+                          </h4>
+                          <p className="text-xs text-slate-400 mt-1 leading-relaxed">{step.desc}</p>
+                        </div>
                       </div>
-                      <div>
-                        <h4 className="text-sm font-semibold text-white">{step.title}</h4>
-                        <p className="text-xs text-slate-400 mt-1 leading-relaxed">{step.desc}</p>
-                      </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
 
@@ -908,25 +915,30 @@ export function LandingPage() {
               <div className="text-xs font-bold uppercase tracking-widest text-cyan-400">
                 Why BEXIS
               </div>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
+              <h2 className="text-3xl font-bold text-white tracking-normal leading-9">
                 Hiring is more than a résumé match.
               </h2>
               <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
                 BEXIS combines CV analysis, work evidence, behavioral assessment, and role alignment
-                — giving hiring teams structured evidence to support better decisions.
+                to give hiring teams structured evidence for their decisions.
               </p>
 
-              <div className="space-y-3.5 pt-2">
+              <div className="landing-why-list space-y-3.5 pt-2">
                 {[
-                  'CV tells us where someone has been.',
-                  'Evidence helps show what they have done.',
-                  'Behavioral assessment reveals how they approach situations.',
-                  'Role alignment provides relevant context.',
-                  'Humans make the final decision.',
-                ].map((item, idx) => (
-                  <div key={idx} className="flex items-center gap-3 text-sm text-slate-300">
-                    <Check className="size-4 text-cyan-400 shrink-0" />
-                    <span>{item}</span>
+                  { text: 'CV tells us where someone has been.', icon: FileText },
+                  { text: 'Evidence helps show what they have done.', icon: Search },
+                  {
+                    text: 'Behavioral assessment reveals how they approach situations.',
+                    icon: Brain,
+                  },
+                  { text: 'Role alignment provides relevant context.', icon: ShieldCheck },
+                  { text: 'Humans make the final decision.', icon: UserCheck },
+                ].map(({ text, icon: ItemIcon }) => (
+                  <div key={text} className="flex items-center gap-3 text-sm text-slate-300">
+                    <span className="landing-why-icon grid size-8 shrink-0 place-items-center rounded-lg bg-slate-100 text-[#472AF8]">
+                      <ItemIcon className="size-4" />
+                    </span>
+                    <span>{text}</span>
                   </div>
                 ))}
               </div>
@@ -934,41 +946,41 @@ export function LandingPage() {
 
             {/* Right Cards Grid */}
             <div className="lg:col-span-7 grid sm:grid-cols-2 gap-4">
-              <div className="bg-[#0f172a] border border-slate-800 rounded-2xl p-6 space-y-3 hover:border-cyan-500/30 transition-colors">
+              <div className="landing-why-card bg-[#0f172a] border border-slate-800 rounded-2xl p-5 space-y-3 hover:border-cyan-500/30 transition-colors">
                 <div className="size-10 rounded-xl bg-cyan-950/60 border border-cyan-800/50 flex items-center justify-center text-cyan-400">
                   <ShieldCheck className="size-5" />
                 </div>
-                <h4 className="text-lg font-bold text-white">Explainable AI</h4>
+                <h4 className="text-sm font-semibold text-white">Explainable AI</h4>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  Every insight comes with evidence — no black-box scores.
+                  Every insight comes with evidence you can review, not an unexplained score.
                 </p>
               </div>
 
-              <div className="bg-[#0f172a] border border-slate-800 rounded-2xl p-6 space-y-3 hover:border-cyan-500/30 transition-colors">
+              <div className="landing-why-card bg-[#0f172a] border border-slate-800 rounded-2xl p-5 space-y-3 hover:border-cyan-500/30 transition-colors">
                 <div className="size-10 rounded-xl bg-blue-950/60 border border-blue-800/50 flex items-center justify-center text-blue-400">
                   <UserCheck className="size-5" />
                 </div>
-                <h4 className="text-lg font-bold text-white">Human-First</h4>
+                <h4 className="text-sm font-semibold text-white">Humans Decide</h4>
                 <p className="text-xs text-slate-400 leading-relaxed">
                   AI supports decisions. Humans always make the final call.
                 </p>
               </div>
 
-              <div className="bg-[#0f172a] border border-slate-800 rounded-2xl p-6 space-y-3 hover:border-cyan-500/30 transition-colors">
+              <div className="landing-why-card bg-[#0f172a] border border-slate-800 rounded-2xl p-5 space-y-3 hover:border-cyan-500/30 transition-colors">
                 <div className="size-10 rounded-xl bg-purple-950/60 border border-purple-800/50 flex items-center justify-center text-purple-400">
                   <BarChart2 className="size-5" />
                 </div>
-                <h4 className="text-lg font-bold text-white">Behavioral Signals</h4>
+                <h4 className="text-sm font-semibold text-white">Behavioral Signals</h4>
                 <p className="text-xs text-slate-400 leading-relaxed">
                   Structured evidence from assessment responses, not guesses.
                 </p>
               </div>
 
-              <div className="bg-[#0f172a] border border-slate-800 rounded-2xl p-6 space-y-3 hover:border-cyan-500/30 transition-colors">
+              <div className="landing-why-card bg-[#0f172a] border border-slate-800 rounded-2xl p-5 space-y-3 hover:border-cyan-500/30 transition-colors">
                 <div className="size-10 rounded-xl bg-emerald-950/60 border border-emerald-800/50 flex items-center justify-center text-emerald-400">
                   <Layers className="size-5" />
                 </div>
-                <h4 className="text-lg font-bold text-white">Fair & Transparent</h4>
+                <h4 className="text-sm font-semibold text-white">Fair & Transparent</h4>
                 <p className="text-xs text-slate-400 leading-relaxed">
                   No protected-class inferences. Evidence-based only.
                 </p>
@@ -979,16 +991,16 @@ export function LandingPage() {
       </section>
 
       {/* FINAL CTA BANNER */}
-      <section className="relative z-10 py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative rounded-3xl bg-gradient-to-r from-cyan-950/80 via-slate-900 to-blue-950/80 border border-cyan-500/30 p-8 sm:p-12 text-center space-y-6 overflow-hidden shadow-2xl">
+      <section className="landing-final-cta relative z-10 py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="landing-final-cta-inner relative rounded-3xl bg-gradient-to-r from-cyan-950/80 via-slate-900 to-blue-950/80 border border-cyan-500/30 p-8 sm:p-12 text-center space-y-6 overflow-hidden shadow-2xl">
           <div className="absolute top-0 right-1/2 translate-x-1/2 w-[500px] h-[300px] bg-cyan-500/10 rounded-full blur-[100px] pointer-events-none" />
 
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight relative z-10">
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-normal text-white relative z-10">
             Ready to hire beyond the résumé?
           </h2>
 
           <p className="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed relative z-10">
-            Set up your company account, define your hiring needs, and let BEXIS build a structured,
+            Set up your company account, define your role, and let BEXIS build a structured,
             evidence-based hiring process in minutes.
           </p>
 
@@ -1005,26 +1017,62 @@ export function LandingPage() {
       </section>
 
       {/* FOOTER */}
-      <footer className="relative z-10 border-t border-slate-800 bg-[#0B0F17] py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
-          <Link href="/" className="flex items-center gap-3">
-            <div className="size-8 flex items-center justify-center rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 p-[1px]">
-              <div className="w-full h-full bg-[#0B0F17] rounded-[7px] flex items-center justify-center">
-                <Image
-                  src="/BEXIS LOGO.PNG"
-                  alt="BEXIS"
-                  width={16}
-                  height={16}
-                  className="rounded-md"
-                />
-              </div>
-            </div>
-            <span className="text-sm font-bold text-white">Bexis — Beyond the résumé.</span>
+      <footer className="landing-footer relative z-10 border-t border-slate-200 bg-white py-10">
+        <div className="mx-auto flex max-w-7xl flex-col items-center gap-5 px-4 text-center sm:px-6 lg:px-8">
+          <Link href="/" className="flex items-center gap-2 text-xl font-semibold text-slate-900">
+            <Image
+              src="/BEXIS LOGO.PNG"
+              alt="BEXIS"
+              width={34}
+              height={34}
+              className="object-contain"
+            />
+            <span>Bexis</span>
           </Link>
 
-          <p className="text-xs text-slate-400">
+          <div className="flex items-center gap-3">
+            <a
+              href="https://linkedin.com/company/usebexis"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="BEXIS on LinkedIn"
+              className="grid size-12 place-items-center rounded-xl border border-violet-200 text-[#472AF8] hover:bg-violet-50"
+            >
+              <FaLinkedinIn className="size-5" />
+            </a>
+            <a
+              href="https://instagram.com/usebexis"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="BEXIS on Instagram"
+              className="grid size-12 place-items-center rounded-xl border border-violet-200 text-[#472AF8] hover:bg-violet-50"
+            >
+              <FaInstagram className="size-5" />
+            </a>
+            <a
+              href="https://x.com/usebexis"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="BEXIS on X"
+              className="grid size-12 place-items-center rounded-xl border border-violet-200 text-[#472AF8] hover:bg-violet-50"
+            >
+              <FaXTwitter className="size-5" />
+            </a>
+            <a
+              href="https://tiktok.com/@usebexis"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="BEXIS on TikTok"
+              className="grid size-12 place-items-center rounded-xl border border-violet-200 text-[#472AF8] hover:bg-violet-50"
+            >
+              <FaTiktok className="size-5" />
+            </a>
+          </div>
+
+          <span className="text-sm text-slate-500">@usebexis</span>
+          <div className="w-full border-t border-slate-200 pt-5 text-xs text-slate-500">
             © 2026 Bexis. AI provides insight. Evidence provides context. Humans make decisions.
-          </p>
+          </div>
         </div>
       </footer>
 
